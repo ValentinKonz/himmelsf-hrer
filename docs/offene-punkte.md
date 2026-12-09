@@ -16,3 +16,4 @@ höchstens 400 Zeichen: ein Satz, was offen ist, und ein Verweis.
 | OP-10 | Prüfen, ob Lovable `AGENTS.md` liest; sonst Haltung und Inhaltsregeln ins Lovable-Projektwissen spiegeln. | Architektur |
 | OP-14 | Wissensbasis bestätigen, was der Rechenkern als Grundwissen nutzt: Lagna-Formel, Vimshottari, Nakshatra-Herrscher; dazu mittlerer oder wahrer Knoten und Dasha-Jahr (365,25 Tage). Siehe `src/rechenkern/README.md`. | vor Dein Himmel |
 | OP-15 | Panchanga: Tagesbeginn (Sonnenaufgang oder feste Uhrzeit), Bezugsort, Karana und Namen von Tithi und Yoga klären; bis dahin rechnet der Kern für den übergebenen Zeitpunkt. | vor Mondkalender |
+| OP-16 | Text für Geburtsorte jenseits von 66° Breite, für die der Rechenkern keinen Lagna rechnet (Nordnorwegen, Lappland, Nordisland). | vor Dein Himmel |

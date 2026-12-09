@@ -3,7 +3,7 @@
 // sonnensystem.test.ts (9.12.2026 12:00 UT, J2000-Werte plus 0,3763° Präzession).
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { szenenstand } from "../index.ts";
+import { himmel, szenenstand } from "../index.ts";
 import { utc, winkelNahe } from "./hilfen.ts";
 
 describe("szenenstand", () => {
@@ -21,5 +21,20 @@ describe("szenenstand", () => {
     winkelNahe(s.planeten.jupiter.laenge, 136.6468 + 0.3763, 0.05, "Jupiter");
     assert.ok(Math.abs(s.planeten.jupiter.abstand - 5.328925) < 0.005);
     winkelNahe(s.rahu, 324.033, 0.03, "Rahu (Wissensbasis)");
+  });
+  it("von der Erde aus gesehen ergeben sich die geozentrischen Längen", () => {
+    const t = utc("2026-12-09T12:00:00Z");
+    const s = szenenstand(t);
+    const g = himmel(t).grahas;
+    const RAD = Math.PI / 180;
+    const xy = (o: { laenge: number; breite: number; abstand: number }) => [
+      o.abstand * Math.cos(o.breite * RAD) * Math.cos(o.laenge * RAD),
+      o.abstand * Math.cos(o.breite * RAD) * Math.sin(o.laenge * RAD),
+    ];
+    const [ex, ey] = xy(s.planeten.erde);
+    for (const [name, graha] of [["merkur", "Merkur"], ["venus", "Venus"], ["mars", "Mars"], ["jupiter", "Jupiter"], ["saturn", "Saturn"]] as const) {
+      const [px, py] = xy(s.planeten[name]);
+      winkelNahe(Math.atan2(py - ey, px - ex) / RAD, g[graha].laengeTropisch, 1e-6, name);
+    }
   });
 });

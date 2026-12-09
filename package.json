@@ -6,9 +6,10 @@
   "scripts": {
     "pruefe": "node --test \"scripts/**/*.test.mjs\" && npm run pruefe:rechenkern && node scripts/pruefe-doku.mjs",
     "pruefe:doku": "node scripts/pruefe-doku.mjs",
-    "pruefe:rechenkern": "tsc -p src/rechenkern && node --test \"src/**/*.test.ts\""
+    "pruefe:rechenkern": "tsc -p src/rechenkern && tsc -p src/rechenkern/tests && node --test \"src/**/*.test.ts\""
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "typescript": "^5.9.3"
   }
 }

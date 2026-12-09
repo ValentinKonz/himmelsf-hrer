@@ -6,7 +6,8 @@ unverändert im Browser („Dein Himmel"), auf dem Server (Mondkalender, Zeichen
 Wochenjob. Geburtsdaten gehen nur als Rückgabewert an den Aufrufer zurück.
 
 Die Typprüfung erzwingt das: `tsconfig.json` kennt nur die Sprachbibliothek, also scheitert jeder
-Aufruf von `console`, `fetch`, `localStorage`, `document` oder `process`.
+Aufruf von `console`, `fetch`, `localStorage`, `document` oder `process`. Fehlermeldungen nennen
+keine Geburtsdaten, Orte oder Zeitzonen, weil sie beim Aufrufer in Protokollen landen können.
 
 ## Verfahren
 
@@ -33,30 +34,45 @@ Alles kommt aus `index.ts`. Die wichtigsten Einstiege:
 
 - `himmel(t)`: die neun Grahas mit tropischer und siderischer Länge, Zeichen, Nakshatra,
   Tagesbewegung und Rückläufigkeit; mit `{ westliche: true }` zusätzlich Uranus, Neptun, Pluto.
-- `mondAmGeburtstag(datum, zeitzone?)`: Mondzeichen und Nakshatras im Lauf des Geburtstags mit
-  Wechselzeiten; `wechselt` sagt, ob nach der Uhrzeit gefragt werden muss, `zeichenOhneUhrzeit`
-  ist das Zeichen mit der längeren Verweildauer.
-- `geburtshimmel(angaben)`: Gesamtrechnung für Datum und Uhrzeit, mit Ort auch Lagna und Häuser
-  vom Lagna.
+- `mondAmGeburtstag(datum, zeitzone?)` und `mondzeichenOhneUhrzeit(geburtstag, antwort?)`: für
+  Geburten ohne Uhrzeit, siehe unten.
+- `geburtshimmel(angaben)`: Gesamtrechnung für Datum und Uhrzeit mit Nakshatra und Dasha, mit Ort
+  auch Lagna und Häuser vom Lagna.
 - `panchanga(t, zeitzone?)`, `sadeSati(mondzeichen, t)`, `sadeSatiAbschnitte(…)`,
   `vimshottari(…)`, `dashaZu(…)`, `zeichenwechsel(…)`, `stationen(…)`.
-- `sonnensystem(t)`: heliozentrische Orte in AE für die 3D-Szene, Ekliptik des Datums.
+- `szenenstand(t)`: Datenform der 3D-Szene: Merkur bis Saturn heliozentrisch (AE), Mond und Rahu
+  geozentrisch, tropisch in der Ekliptik des Datums; rund 12 µs je Aufruf.
+
+## Geburt ohne Uhrzeit
+
+Ohne Uhrzeit gibt der Kern nur das Mondzeichen an. Wechselt der Mond am Geburtstag das Zeichen
+(`wechselt`, `wechselzeit`), fragt die Seite, ob die Geburt vor oder nach dem Wechsel lag; bei
+„weiß ich nicht" gilt das Zeichen, in dem der Mond an diesem Tag länger stand. Nakshatra, Dasha
+und Lagna gibt es nur mit Uhrzeit, weil der Mond in einer Stunde rund ein halbes Grad weiterläuft
+und ein Nakshatra nur 13°20′ breit ist. Die Regel folgt der Wissensbasis (13, Abschnitt 4) und
+Valentins Designentscheidung zur Rückfrage.
 
 ## Genauigkeit
 
-Gemessen an den Testwerten (Wissensbasis für 1.1.2000, 9.12.2026 und 14.4.2027; NASA JPL Horizons
-für 1.8.1987), größte Abweichung der tropischen Länge:
+Größte Abweichung der tropischen Länge, gemessen gegen NASA JPL Horizons an fünf Zeitpunkten
+zwischen 1900 und 2099 (1.1.1900, 15.6.1950, 1.8.1987, 1.3.2045, 1.12.2099) und gegen die
+Testwerte der Wissensbasis (2000, 2026, 2027):
 
 | Sonne | Mond | Merkur | Venus | Mars | Jupiter | Saturn | Uranus | Neptun | Pluto |
 |---|---|---|---|---|---|---|---|---|---|
-| 0,8′ | 2,9′ | 1,1′ | 0,9′ | 0,7′ | 1,1′ | 1,2′ | 1,3′ | 0,6′ | 0,3′ |
+| 0,8′ | 2,9′ | 1,1′ | 0,9′ | 0,7′ | 1,1′ | 2,6′ | 1,3′ | 1,1′ | 1,4′ |
+
+Saturn liegt um 2045 bei 2,6′ und damit über der Toleranz der Wissensbasis (0,03° = 1,8′); das ist
+die Grenze von Schlyters Störungstermen. Die Testwerte der Wissensbasis trifft der Kern innerhalb
+ihrer Toleranzen. `tests/genauigkeit.test.ts` hält die ungünstigsten
+Fälle fest.
 
 Was das für Zeitpunkte bedeutet:
 
 - Ein Mondwechsel liegt bis zu etwa 6 Minuten neben dem wahren Zeitpunkt. Im Test trifft der
   Wechsel am 1.8.1987 den Wert aus JPL auf die Minute.
-- Sonnenwechsel (Sankranti) liegen bis zu etwa 20 Minuten daneben, Saturnwechsel bis zu einem Tag,
-  bei einer Station auch mehr, weil Saturn dort fast stillsteht.
+- Sonnenwechsel (Sankranti) liegen bis zu etwa 25 Minuten daneben, Saturnwechsel bis zu rund
+  eineinhalb Tagen, bei einer Station auch mehr, weil Saturn dort fast stillsteht.
 - Eine Viertelstunde Unsicherheit in der Geburtszeit verschiebt den Aszendenten im Mittel um rund
   4°; die Rechnung selbst trägt nur etwa 0,01° bei (Nutation fehlt).
 
@@ -75,11 +91,13 @@ Nicht enthalten, zusammen meist unter 1′: Nutation, Aberration, Lichtlaufzeit,
   markiert. Die Tests prüfen Lagna an der Definition (Punkt am Osthorizont), Dasha an einer
   Handrechnung aus dem JPL-Mondstand.
 - Gültig von 1800 bis 2100; außerhalb wirft die Rechnung einen Fehler.
-- Innerhalb der Polarkreise (Breite über 66°) gibt es keinen Aszendenten; die Rechnung wirft.
+- Jenseits von 66° Breite gibt es keinen Aszendenten; die Rechnung wirft. Geburten etwa in
+  Nordnorwegen oder Lappland brauchen dafür einen Text auf der Seite.
 
 ## Prüfen
 
-`npm run pruefe:rechenkern` prüft Typen und führt die Tests unter `tests/` aus. Jede Testdatei
+`npm run pruefe:rechenkern` prüft die Typen des Kerns (ohne Node- und Browser-Typen) und der Tests
+(mit Node-Typen) und führt die Tests unter `tests/` aus. Jede Testdatei
 nennt im Kopf, woher ihre Erwartungswerte stammen.
 
 Node führt die TypeScript-Dateien direkt aus (ab 22.18). Deshalb nur Syntax, die sich durch

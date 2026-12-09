@@ -29,9 +29,9 @@ export function schiefeDerEkliptik(t: Date): number {
 
 function pruefeOrt(o: Ort): void {
   if (!(Math.abs(o.breite) <= GRENZBREITE)) {
-    throw new RangeError(`Aszendent nur zwischen ${GRENZBREITE}° Süd und Nord, nicht bei Breite ${o.breite}`);
+    throw new RangeError(`Aszendent nur zwischen ${GRENZBREITE}° Süd und ${GRENZBREITE}° Nord`);
   }
-  if (!(Math.abs(o.laenge) <= 180)) throw new RangeError(`Ungültige geografische Länge ${o.laenge}`);
+  if (!(Math.abs(o.laenge) <= 180)) throw new RangeError("Ungültige geografische Länge");
 }
 
 /** Tropischer Aszendent in Grad. */

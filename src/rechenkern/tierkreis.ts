@@ -37,8 +37,7 @@ export function zeichenVon(laengeSiderisch: number): number {
 
 /** Nakshatra 1 bis 27 einer siderischen Länge. */
 export function nakshatraVon(laengeSiderisch: number): number {
-  // min() fängt Rundung knapp unter 360° ab, bei der die Division 27 ergäbe.
-  return Math.min(Math.floor(norm360(laengeSiderisch) / NAKSHATRA_BREITE), 26) + 1;
+  return Math.floor(norm360(laengeSiderisch) / NAKSHATRA_BREITE) + 1;
 }
 
 /**
@@ -52,6 +51,6 @@ export function ayanamsha(t: Date): number {
 
 export function pruefeZeichen(zeichen: number): void {
   if (!Number.isInteger(zeichen) || zeichen < 1 || zeichen > 12) {
-    throw new RangeError(`Zeichen muss 1 bis 12 sein, nicht ${zeichen}`);
+    throw new RangeError("Zeichen muss eine ganze Zahl von 1 bis 12 sein");
   }
 }

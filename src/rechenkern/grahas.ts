@@ -17,7 +17,7 @@ const GUELTIG_BIS = Date.UTC(2100, 11, 31);
 function pruefeZeitraum(t: Date): void {
   const ms = t.getTime();
   if (!(ms >= GUELTIG_VON && ms <= GUELTIG_BIS)) {
-    throw new RangeError(`Zeitpunkt außerhalb des gültigen Bereichs 1800 bis 2100: ${t.toISOString()}`);
+    throw new RangeError("Zeitpunkt außerhalb des gültigen Bereichs 1800 bis 2100");
   }
 }
 

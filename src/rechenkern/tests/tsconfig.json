@@ -1,0 +1,8 @@
+{
+  // Die Tests dürfen Node-Typen nutzen (node:test, node:assert); der Kern selbst nicht.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["*.ts"]
+}

@@ -32,6 +32,9 @@ function folgeAb(start: Graha): Graha[] {
  * Geburt läuft nur ihr Rest.
  */
 export function vimshottari(mondLaengeSiderisch: number, geburt: Date): Mahadasha[] {
+  if (!Number.isFinite(mondLaengeSiderisch) || !Number.isFinite(geburt.getTime())) {
+    throw new RangeError("Mondlänge und Geburtszeitpunkt müssen gültige Zahlen sein");
+  }
   const l = norm360(mondLaengeSiderisch);
   const start = NAKSHATRA_HERRSCHER[(nakshatraVon(l) - 1) % 9];
   const verstrichen = (l % NAKSHATRA_BREITE) / NAKSHATRA_BREITE;
@@ -58,8 +61,8 @@ export function dashaZu(perioden: Mahadasha[], t: Date): { periode: Mahadasha; u
   const ms = t.getTime();
   const enthaelt = (p: Periode) => p.von.getTime() <= ms && ms < p.bis.getTime();
   const periode = perioden.find(enthaelt);
-  if (!periode) throw new RangeError(`Zeitpunkt außerhalb des Dasha-Zyklus: ${t.toISOString()}`);
+  if (!periode) throw new RangeError("Zeitpunkt außerhalb des Dasha-Zyklus");
   const unterperiode = periode.unterperioden.find(enthaelt);
-  if (!unterperiode) throw new RangeError(`Keine Unterperiode gefunden: ${t.toISOString()}`);
+  if (!unterperiode) throw new RangeError("Keine Unterperiode gefunden");
   return { periode, unterperiode };
 }

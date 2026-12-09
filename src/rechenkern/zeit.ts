@@ -57,12 +57,19 @@ const formatierer = new Map<string, Intl.DateTimeFormat>();
 function formatiererFuer(zeitzone: string): Intl.DateTimeFormat {
   let f = formatierer.get(zeitzone);
   if (!f) {
-    // Wirft RangeError bei unbekannter Zeitzone; das ist gewollt.
-    f = new Intl.DateTimeFormat("en-US", {
+    const optionen: Intl.DateTimeFormatOptions = {
       timeZone: zeitzone, hourCycle: "h23", era: "short",
       year: "numeric", month: "numeric", day: "numeric",
       hour: "numeric", minute: "numeric", second: "numeric", weekday: "short",
-    });
+    };
+    try {
+      f = new Intl.DateTimeFormat("en-US", optionen);
+    } catch (fehler) {
+      // Intl nennt die Zeitzone in seiner Meldung; sie verrät ungefähr den Geburtsort (C6).
+      // Deshalb eine eigene Meldung ohne den Wert, statt den Fehler weiterzureichen.
+      if (fehler instanceof RangeError) throw new RangeError("Unbekannte Zeitzone");
+      throw fehler;
+    }
     formatierer.set(zeitzone, f);
   }
   return f;
@@ -99,7 +106,7 @@ function pruefeOrtszeit(o: Ortszeit): void {
   // Date.UTC deutet die Jahre 0 bis 99 als 1900 bis 1999; vierstellige Jahre umgehen das.
   if (!ganz || o.jahr < 1000 || o.jahr > 9999 || d.getUTCMonth() !== o.monat - 1 || d.getUTCDate() !== o.tag ||
       o.stunde < 0 || o.stunde > 23 || o.minute < 0 || o.minute > 59) {
-    throw new RangeError(`Ungültige Ortszeit: ${JSON.stringify(o)}`);
+    throw new RangeError("Ungültige Ortszeit");
   }
 }
 

@@ -8,7 +8,9 @@ export const atan2G = (y: number, x: number): number => Math.atan2(y, x) / RAD;
 /** Auf 0 ≤ x < 360 bringen. */
 export function norm360(x: number): number {
   const r = x % 360;
-  return r < 0 ? r + 360 : r;
+  const n = r < 0 ? r + 360 : r;
+  // Ein winziger negativer Rest ergibt durch Rundung genau 360; das wäre Zeichen 13.
+  return n >= 360 ? 0 : n;
 }
 
 /** Auf −180 ≤ x < 180 bringen, etwa für Tagesbewegungen über die 0°-Grenze. */

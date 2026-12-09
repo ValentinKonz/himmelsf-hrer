@@ -1,9 +1,9 @@
 // Sade Sati: Saturn im 12., 1. oder 2. Zeichen vom Geburtsmond (Wissensbasis 13, Abschnitt 6).
 // Phase 1 = 12. Haus, Phase 2 = 1. Haus, Phase 3 = 2. Haus.
-import { stand } from "./grahas.ts";
+import { siderischeLaenge } from "./grahas.ts";
 import { hausVom } from "./haeuser.ts";
 import { findeWechsel } from "./suche.ts";
-import { pruefeZeichen } from "./tierkreis.ts";
+import { pruefeZeichen, zeichenVon } from "./tierkreis.ts";
 
 export type Phase = 1 | 2 | 3;
 
@@ -19,7 +19,7 @@ export interface SadeSati {
 
 export function sadeSati(mondzeichen: number, t: Date): SadeSati {
   pruefeZeichen(mondzeichen);
-  const saturnZeichen = stand("Saturn", t).zeichen;
+  const saturnZeichen = zeichenVon(siderischeLaenge("Saturn", t));
   const haus = hausVom(mondzeichen, saturnZeichen);
   const phase = PHASE_NACH_HAUS[haus] ?? null;
   return { aktiv: phase !== null, phase, saturnZeichen, haus };
@@ -39,7 +39,7 @@ export interface SadeSatiAbschnitt {
 export function sadeSatiAbschnitte(mondzeichen: number, von: Date, bis: Date): SadeSatiAbschnitt[] {
   pruefeZeichen(mondzeichen);
   const phaseZu = (t: Date) => sadeSati(mondzeichen, t).phase;
-  const wechsel = findeWechsel((t) => stand("Saturn", t).zeichen, von, bis, 86_400_000);
+  const wechsel = findeWechsel((t) => zeichenVon(siderischeLaenge("Saturn", t)), von, bis, 86_400_000);
   const grenzen = [von, ...wechsel.map((w) => w.zeitpunkt), bis];
   const ergebnis: SadeSatiAbschnitt[] = [];
   for (let i = 0; i < grenzen.length - 1; i++) {

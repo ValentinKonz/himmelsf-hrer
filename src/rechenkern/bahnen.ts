@@ -6,14 +6,14 @@
 // Vernachlässigt sind Nutation, Aberration, Lichtlaufzeit und ΔT, zusammen meist unter 1′.
 import { atan2G, cosG, norm360, sinG } from "./winkel.ts";
 
-export interface Vektor {
+interface Vektor {
   x: number;
   y: number;
   z: number;
 }
 
 /** Ekliptikale Kugel- und Rechtwinkelkoordinaten, Ekliptik und Äquinoktium des Datums. */
-export interface Ort3D extends Vektor {
+interface Ort3D extends Vektor {
   laenge: number;
   breite: number;
   abstand: number;
@@ -51,7 +51,7 @@ function exzentrischeAnomalie(M: number, e: number): number {
     E -= schritt;
     if (Math.abs(schritt) < 1e-12) return (E * 180) / Math.PI;
   }
-  throw new Error(`Kepler-Gleichung konvergiert nicht (M=${M}, e=${e})`);
+  throw new Error("Kepler-Gleichung konvergiert nicht");
 }
 
 function kugel(x: number, y: number, z: number): Ort3D {
