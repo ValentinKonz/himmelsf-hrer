@@ -18,8 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
       - name: Gegenproben
         run: node --test "scripts/**/*.test.mjs"
+      - name: Rechenkern
+        run: npm run pruefe:rechenkern
       - name: Doku-Prüfung
         env:
           BASIS: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
