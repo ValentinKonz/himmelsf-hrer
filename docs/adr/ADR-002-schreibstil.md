@@ -30,15 +30,27 @@ sachliches Projekt eines anderen Kunden geschrieben hatte.
     Nur Günstiges zu nennen hätte das Bild über viele Wochen geschönt.
   - Geld und Gesundheit werden gedeutet, mit allgemeinen Anregungen; Diagnosen, Heilversprechen,
     Anlageempfehlungen und Geldversprechen bleiben verboten (I3, I8).
+  - Datei 07 nennt eine westliche Rangfolge der Themen und 120 bis 200 Wörter je Woche. Der Skill
+    setzt eine eigene Jyotish-Rangfolge (Stationen langsamer Grahas, Doppeltransit nach Datei 13)
+    mit Regeln für Gleichstand und 200 bis 350 Wörter, weil der Kasten und die erklärten
+    Fachbegriffe Platz brauchen.
+  - Lebenssätze deuten die Geburt. Die Gochara-Wertung ist Transitlehre und kommt dort nicht vor;
+    die Kurzdeutung aus 07 dient nur als Themenrahmen.
 - Der Stil lebt als Skill unter `.claude/skills/himmelsfuehrer-texte/`, das Regelblatt hält nur die
   Kernregeln. Der Skill enthält nur, was gilt, keine Herleitung; die steht hier. Der Job für die
   Wochenhoroskope baut seinen Systemprompt aus denselben Dateien, damit es nur eine Quelle gibt.
-- Weil Wochentexte ohne Durchsicht erscheinen, prüft `scripts/pruefe-texte.mjs` jeden Text vor der
-  Veröffentlichung auf die mechanisch findbaren Verstöße (I12).
+- Weil Wochentexte ohne Durchsicht erscheinen, prüft `scripts/pruefe-texte.mjs` jeden Text auf die
+  mechanisch findbaren Verstöße, danach ein zweiter Modellaufruf ohne den Kontext des Schreibers
+  (I12). Grund: Die erste Prüfprobe und der Testlauf zeigten, dass Wortlisten freie Formulierungen
+  nicht fassen und der Schreiber eigene Annahmen übersieht. Die Wortlisten treffen Wortteile und
+  nehmen falsche Treffer in Kauf; ein Befund kostet ein Umformulieren, ein durchgerutschter Satz
+  steht eine Woche online.
 
 ## Folgen
 
 - Bedeutungen der Nakshatras, Karma und Dharma sowie die Stärke der eckigen Häuser vom Mondzeichen
   aus fehlen in der Wissensbasis; bis dahin verwendet der Agent sie nicht (OP-11).
-- Was das Skript nicht findet (Barnum-Sätze ohne Anker, glatte Rhythmen, erfundene Deutungen),
+- Was beide Prüfungen nicht finden (Barnum-Sätze ohne Anker, glatte Rhythmen, erfundene Deutungen),
   bleibt Sache der Selbstprüfung des Agenten und der Stichproben.
+- Vom Mondzeichen aus steht der Geburtsmond immer im 1. Haus; die Bibliothek hat deshalb 97 Einträge
+  je Kategorie. Ob Häuser bei bekannter Zeit und Ort vom Aszendenten zählen, ist offen (OP-13).

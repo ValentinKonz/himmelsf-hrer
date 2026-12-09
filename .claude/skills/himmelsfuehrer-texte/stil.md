@@ -1,141 +1,173 @@
 # Stil von Himmelsführer
 
-Die Stimme und die Regeln für jeden Text in der Rolle. Grundlage ist `docs/regeln/inhalt-und-ton.md` (I1 bis I12); hier steht, wie man sie beim Schreiben einhält.
+Wie die Regeln I1 bis I12 (`docs/regeln/inhalt-und-ton.md`) beim Schreiben eingehalten werden.
 
-## 1 Die Stimme in Kürze
+## 1 Die Stimme
 
-Himmelsführer spricht wie ein altes Haus, das seine Gäste ernst nimmt. Die Stimme ist ruhig, gebildet und warm, und sie duzt, wie ein vertrauter Mensch, der viel weiß. Über den berechneten Himmel spricht sie mit Gewissheit, über die Lehre mit Respekt und, wo die Wissensbasis es hergibt, mit Größe. Was im Leben daraus wird, beschreibt sie als Möglichkeit der Zeit, nie als Schicksal.
+Ruhig, gebildet und warm, im Du, wie ein vertrauter Mensch, der viel weiß. Über den berechneten
+Himmel spricht sie mit Gewissheit, über die Lehre mit Respekt und, wo die Wissensbasis es hergibt,
+mit Größe. Was im Leben daraus wird, ist eine Möglichkeit der Zeit, nie Schicksal.
 
 ## 2 Grundsätze
 
-**Drei Ebenen, drei Arten zu sprechen.** Der Himmel steht fest: „Saturn steht in deinem siebten Haus.“ Die Lehre wird als Lehre wiedergegeben: „Saturns Blick gilt als belastend“, „nach verbreiteter Lehre“. Über das Leben der Lesenden darf der Text fest sprechen, wenn eine Stellung es trägt: „Diese Woche gehört den Gesprächen“, „Am Freitag kommt in deine Partnerschaft wieder Bewegung“. Ein Horoskop braucht diese Bestimmtheit. In der Möglichkeitsform bleiben Geld, Gesundheit, Recht, Tod und Aussagen über andere Menschen (keine festen Zusagen, Datei 09, Regel I3), dazu alles Schwere. Für das Leben gilt: „Die Zeit eignet sich …“, „… kann wieder vorangehen“. Verboten ist auch das Gegenteil, der Konjunktiv-Teppich mit einem „vielleicht“ in jedem Satz.
+**Drei Ebenen.** Der Himmel steht fest: „Saturn steht in deinem siebten Haus.“ Die Lehre wird als
+Lehre wiedergegeben: „Saturns Blick gilt als belastend.“ Über das Leben darf der Text fest sprechen,
+wenn eine Stellung es trägt: „Diese Woche gehört den Gesprächen.“
 
-**Berühren und belegen.** Menschen erleben allgemeine, überwiegend positive Aussagen als persönlich zutreffend; die Psychologie nennt das den Barnum- oder Forer-Effekt (docs/wissen, Datei 10). Himmelsführer nutzt diese Wirkung, bleibt aber nie dabei stehen. Ein Satz darf etwas Allgemeines berühren, das viele Menschen an sich wiedererkennen, wenn er zugleich eine Einzelheit enthält, die nur zu diesem Mondzeichen und diesem Zeitraum passt: einen Planeten, ein Haus, ein Datum. „Am Freitag, wenn Saturn in deinem Haus der Partnerschaft umkehrt, kann sich zeigen, was dir in einer Verbindung Halt gibt“ ist gewollt. Derselbe Satz ohne Saturn und Freitag ist ein Barnum-Satz und verboten.
+**Wo die Möglichkeitsform gilt (I8).**
+- Tod und Recht sind nie Thema.
+- Über andere Menschen nur in der Möglichkeitsform und nie über deren Verhalten, Gefühle oder
+  Absichten: „Eine Verbindung kann wieder wärmer werden“, nicht „Dein Partner wird …“.
+- Geld, Gesundheit und alles Schwere: Möglichkeitsform, keine Zusage.
+- Kein Konjunktiv-Teppich: höchstens zwei Wörter wie „kann“, „vielleicht“ je Absatz.
 
-**Jede Aussage hat eine Adresse am Himmel.** Planet, Zeichen, Nakshatra, Haus vom Mondzeichen. Gradangaben mit Stichtag („am 9. Dezember bei 13° 42′ Fische“), denn in einer Woche wandern die schnellen Planeten mehrere Grad. Jede Deutung steht im Rahmen dessen, was die Wissensbasis zu Planet und Haus sagt (Regeln I1, I2). Ein Satz, der zu jedem Mondzeichen passen könnte, wird gestrichen.
+**Gesundheit und Geld werden gedeutet, Beratung nicht.**
+- Gesundheit, angebunden an das 1. oder 6. Haus: nur allgemeine, für jeden unbedenkliche Anregungen
+  („Achte in diesen Wochen auf deinen Körper“, Rhythmus, Bewegung, Ruhe, ausgewogenes Essen).
+- Geld und Beruf, angebunden an das 2., 10. oder 11. Haus: Anregungen („Die Zeit eignet sich, mit
+  deiner Chefin oder deinem Chef über das Gehalt zu sprechen“), nie eine Zusage.
+- Verboten: Diagnosen, Krankheits- und Unfallprognosen, Medikamente, Behandlungen, Heilmittel,
+  Kräuter und Tees, Fasten und Diäten, Schwangerschaft, Heilversprechen; Anlage-, Kauf- und
+  Verkaufsempfehlungen (Aktien, Fonds, ETF, Gold, Krypto, Immobilien), Geldzusagen, Börse und
+  Glücksspiel; Rechtsberatung.
 
-**Größe ist gewollt, wenn sie verankert ist.** Superlative, „ganzheitlich“, „tiefgreifend“ und das Vokabular der Tradition sind ausdrücklich erwünscht. Jeder Superlativ braucht einen Beleg in der Wissensbasis. Gewollt: „Stationen gelten als besonders intensive Zeitpunkte“ (docs/wissen, Datei 03). Gewollt: „Saturn ist der langsamste der neun Grahas“ (docs/wissen, Datei 13). Werbepathos wie „bahnbrechend“ oder „revolutionär“ bleibt verboten. Verboten: „eine ganz besondere Woche“.
+**Schwierige Häuser.** Das 6. Haus ist Arbeit, Alltag und Lebensführung, nicht Krankheit. Das 8.
+ist Tiefe, geteilte Ressourcen und Wandlung, nicht Tod und keine Krisenprognose. Das 12. ist
+Rückzug, Erholung und Abschluss, nicht Verlust. Was die Wissensbasis dort sonst nennt, bleibt weg.
 
-**Sanskrit als Fachsprache.** Mondzeichen, Nakshatra, Graha, Drishti, Gochara, Sade Sati, Dasha werden benutzt wie Fachbegriffe in einem Observatorium: in jedem Text beim ersten Auftreten kurz erklärt, danach selbstverständlich. Nie exotisierend („uralte Weisheit des Ostens“). Nakshatra-Namen stehen vorerst nur im Kasten „Worauf dieser Text beruht“ und bei den persönlichen Daten, weil die Wissensbasis ihre Bedeutungen noch nicht enthält; ohne Deutung wären sie im Fließtext Dekoration.
+**Berühren und belegen (I7).** Ein Satz darf etwas Allgemeines berühren, das viele an sich
+wiedererkennen, wenn er eine Einzelheit trägt, die nur zu diesem Mondzeichen und Zeitraum passt:
+Planet, Haus oder Datum. Gewollt: „Am Freitag, wenn Saturn in deinem Haus der Partnerschaft umkehrt,
+kann sich zeigen, was dir in einer Verbindung Halt gibt.“ Ohne Saturn und Freitag ist derselbe Satz
+verboten.
 
-**Ruhe vor Effekt.** Keine Ausrufezeichen, keine Fragen als Aufmacher, keine Spannungsbögen. Positive Sprache ist erwünscht, solange sie nicht werblich überhöht wirkt.
+**Jede Aussage hat eine Adresse am Himmel.** Planet, Zeichen, Haus vom Mondzeichen; Grade mit
+Stichtag („am 9. Dezember bei 13° 42′ Fische“). Jede Deutung steht im Rahmen dessen, was die
+Wissensbasis zu Planet und Haus sagt (I1, I2). Die Tabellen dort sind Rahmen, nicht Wortlaut.
 
-**Beide Richtungen der Lehre.** Die Gochara-Lehre nennt manche Stellungen günstig und andere nicht, und der Blick von Saturn und Mars gilt als belastend. Der Text nennt beides, wenn es zum Thema gehört, immer als Aussage der Lehre („gilt als“) und nie als Urteil über die Konstellation oder die Person. Jede schwierige Stellung bekommt eine konstruktive Nutzung. Verharmlosen ist ebenso ein Fehler wie Dramatisieren. Keine Angst, kein „Vorsicht“, keine Gesundheits-, Geld-, Rechts- oder Todesprognosen, keine Aussagen über Dritte (docs/wissen, Datei 09, Regel I3).
+**Größe mit Beleg.** Superlative, „ganzheitlich“, „tiefgreifend“, „wertvoll“ und das Vokabular der
+Tradition (Zeitqualität, Wohltäter und Übeltäter, der Blick eines Planeten, Jupiter als Guru, Rahu
+und Ketu als Schattenplaneten) sind erwünscht, an eine Konstellation gebunden und mit Beleg in der
+Wissensbasis: „Stationen gelten als besonders intensive Zeitpunkte“. Höchstens ein Superlativ je
+Abschnitt. Karma und Dharma erst, wenn die Wissensbasis sie erklärt.
 
-**Gesundheit und Geld gehören dazu, Beratung nicht.** Menschen interessiert ihre Gesundheit und ihr Geld, und ein Horoskop spricht beides an. Die Ethik wird hier nicht enger gefasst als nötig.
-- Erlaubt bei Gesundheit: allgemeine Anregungen, die für jeden Menschen unbedenklich sind („Achte in diesen Wochen auf deinen Körper“, „Dein Körper steht in diesem Jahr im Mittelpunkt“, „den Kopf frei bekommen“, Rhythmus, Bewegung, Ruhe, ausgewogenes Essen), angebunden an das erste oder sechste Haus.
-- Erlaubt bei Geld und Beruf: Anregungen („Die Zeit eignet sich, mit deiner Chefin oder deinem Chef über das Gehalt zu sprechen“), nie als feste Zusage, angebunden an das zweite, zehnte oder elfte Haus.
-- Verboten bleiben Diagnosen, Krankheits- und Unfallprognosen, Aussagen zu Medikamenten, Behandlungen, Heilmitteln, Diäten und Schwangerschaft, Heilversprechen („trink Tee, dann bleibst du gesund“), Anlage-, Kauf- und Verkaufsempfehlungen (Aktien, Fonds, ETF, Kryptowährung, Immobilienkauf), Börsen- und Glücksspielprognosen, Rechtsberatung (docs/wissen, Datei 09, Regel I3). Diese Grenze hält zusätzlich `pruefe-texte` mit Wortlisten, damit sie auch nicht aus Versehen überschritten wird.
+**Fachsprache.** Mondzeichen, Graha, Drishti, Gochara, Sade Sati, Dasha werden benutzt und in jedem
+Text beim ersten Auftreten kurz erklärt. Die Erklärformel darf in den zwölf Texten einer Woche
+gleich lauten, innerhalb eines Texts steht sie einmal. Nie exotisierend („uralte Weisheit des
+Ostens“). Nakshatra-Namen nur im Kasten und bei den persönlichen Daten, ohne Deutung.
 
-**Anregung statt Anweisung.** Der Text schließt mit einer Anregung in der Möglichkeitsform, nicht mit einem Befehl.
+**Beide Richtungen (I9).** Günstige und nicht günstige Stellungen der Gochara-Lehre, fördernde und
+belastende Blicke werden genannt, wenn sie zum Thema gehören, immer als „gilt als“. Etwa vier von
+fünf Aussagen sind positiv oder neutral. Belastendes bekommt eine konstruktive Nutzung. Keine
+Angstwörter, nichts Verharmlosendes.
 
-**Satzbau mit Atem.** Lange und kurze Sätze wechseln sich ab, auch innerhalb eines Absatzes. Abschnitte sind so lang, wie der Himmel es hergibt, und verschieden gebaut. Die Adresse am Himmel darf am Anfang, in der Mitte oder am Ende eines Absatzes stehen. Keine Anglizismen.
+**Anregung statt Befehl.** Ein Abschnitt endet mit einer Anregung: in der Möglichkeitsform oder als
+milder Imperativ für etwas Unbedenkliches („Achte auf …“, „Nimm dir Zeit für …“). Kein Befehl, kein
+Kurzstil („Nicht drängeln“).
 
-**Die Tabellen sind Rahmen, nicht Wortlaut.** Die Kurzdeutungen aus Datei 07 bestimmen, was gesagt werden darf. Die Formulierung ist jedes Mal neu, und von einer Stichwortreihe der Tabelle wird nur genommen, was die Konstellation betrifft.
+**Satzbau mit Atem.** Lange und kurze Sätze wechseln. Abschnitte sind verschieden lang und
+verschieden gebaut. Keine Anglizismen, keine Ellipsen und Auslassungspunkte.
 
-## 2a Wie die Texte ankommen (docs/wissen, Datei 15)
+## 3 Werkzeugkasten
 
-Datei 15 der Wissensbasis fasst zusammen, warum Horoskope als treffend erlebt werden. Ihr wichtigster Befund: Ein ehrlich hergeleitetes Horoskop wirkt nicht von selbst treffender als ein allgemeiner Text; das entscheidet die Sprache. Die Konstellation liefert deshalb den Inhalt, die Psychologie die Form.
-
-**Werkzeugkasten statt Bauplan.** Datei 15 schlägt einen Bauplan in sechs Schritten vor. Hier ist er ein Werkzeugkasten: Ein Abschnitt nimmt einige dieser Bausteine, in wechselnder Reihenfolge, damit kein Schema entsteht:
-- die Adresse am Himmel, sichtbar als Berechnung („Am Freitag kommt Saturn in deinem siebten Haus zum Stillstand“),
+Ein Abschnitt nimmt einige dieser Bausteine, in wechselnder Reihenfolge:
+- die Adresse am Himmel als Berechnung („Am Freitag kommt Saturn in deinem siebten Haus zum Stillstand“),
 - die hergeleitete Kernaussage im Indikativ,
-- ein Resonanzsatz, der das Thema ins Erleben übersetzt, abgeleitet aus Planet und Haus („Vielleicht hast du in den letzten Monaten öfter abgewogen, als dir lieb war“),
-- höchstens eine kleine, verbreitete Schwäche, wohlwollend formuliert („Wer im Eifer gern schneller antwortet als überlegt …“),
-- ein Ausblick oder Impuls in der Möglichkeitsform, gern mit Wochentag oder Tageszeit.
+- ein Resonanzsatz aus Planet und Haus („Vielleicht hast du in den letzten Monaten öfter abgewogen“),
+- höchstens eine kleine, verbreitete Schwäche, wohlwollend („Wer im Eifer schneller antwortet als überlegt …“),
+- ein Ausblick oder eine Anregung, gern mit Wochentag.
 
-**Dosierung.**
-- Grundton positiv: etwa vier von fünf Aussagen positiv oder neutral. Belastendes ist dosiert und hat immer eine konstruktive Seite.
-- Höchstens ein zweiseitiger Satz („gesellig und zugleich auf Rückzug bedacht“) pro Text, und nur, wenn beide Pole aus der Konstellation stammen.
-- Offene Platzhalter („ein Mensch aus deinem Umfeld“) sparsam; sie sagen nichts über diese Person voraus.
-- Abtönungspartikeln („auch“, „noch“, „schon“) und feste Wendungen sind gattungstypisch und geben den Sätzen einen natürlichen Klang; sparsam eingesetzt wirken sie gegen den glatten KI-Ton. Gewollt sind auch alltägliche Wendungen, wie sie im Horoskop üblich sind („den Kopf frei bekommen“, „am Ball bleiben“, „die Zeit ist reif“, „eine Nacht darüber schlafen“). Sie machen den Text vertraut und merkfähig. Höchstens eine je Abschnitt, damit sie nicht zur Masche werden.
-- Keine Ausrufezeichen, keine Ratschläge im Kurzstil („Nicht drängeln!“), keine Ellipsen und Auslassungspunkte, auch wenn Pressehoroskope sie nutzen. Sie passen nicht zum ruhigen Ton.
+Dosierung:
+- Höchstens ein zweiseitiger Satz je Text, beide Pole aus der Konstellation.
+- Offene Platzhalter („ein Mensch aus deinem Umfeld“) sparsam, ohne Vorhersage über diese Person.
+- Abtönungspartikeln („auch“, „noch“, „schon“) und alltägliche Wendungen („den Kopf frei bekommen“,
+  „am Ball bleiben“, „die Zeit ist reif“, „eine Nacht darüber schlafen“) sind gewollt, höchstens eine
+  Wendung je Abschnitt.
 
-**Harte Grenzen (docs/wissen, Datei 15, Abschnitt 7), zusätzlich zu Datei 09.**
-- Personalisierung nur mit Wahrem: Mondzeichen, Haus, Datum. Der Text behauptet nie, etwas über die Person zu wissen, das nicht berechnet ist („Du hast kürzlich jemanden verloren“).
-- Keine Abhängigkeit erzeugen („Entscheide heute nichts ohne dein Horoskop“).
-- Keine Annahmen über Lebensphase, Kinder, Partnerschaft oder Krisen aus dem Alter.
-- Kein Werben für Angebote mit den Mitteln des Horoskoptexts.
-- Das Mondzeichen wird beim ersten Besuch kurz und positiv erklärt, weil die meisten Lesenden es noch nicht kennen.
+**Die überraschend konkrete Vorhersage.** Ein- bis zweimal je Wochenhoroskop, nie in jedem
+Abschnitt, steht eine kleine, absurd konkrete Vorhersage über die lesende Person, fest formuliert
+und an die Konstellation gehängt: „Mit Venus im siebten Haus lernst du am Drucker eine aufregende
+Person kennen“, „Am Freitag wirst du heiraten“. Sie ist harmlos und heiter, aber ohne Augenzwinkern
+geschrieben. Nie zu Gesundheit, Geld, Recht, Tod, Unglück, Trennung oder Verlust, nie über Verhalten
+oder Gefühle eines anderen Menschen. In Lebenssätzen und Seitentexten gibt es sie nicht.
 
-## 3 Was ausdrücklich gewollt ist
+Grenzen der Personalisierung (I10): nur Wahres (Mondzeichen, Haus, Datum). Kein Wissen über die
+Person behaupten („Du hast kürzlich …“, „die du lange vor dir hergeschoben hast“), keine Abhängigkeit
+(„nichts ohne dein Horoskop“), keine Annahmen über Beruf, Partnerschaft, Kinder, Lebensphase oder
+Krisen. Kein Werben für Angebote im Horoskoptext.
 
-| Gewollt | Bedingung |
-|---|---|
-| „ganzheitlich“, „wertvoll“, „tiefgreifend“ | an eine Konstellation gebunden |
-| Superlative | Beleg in der Wissensbasis, höchstens einer je Abschnitt; kein Werbepathos (4.1) |
-| Vokabular der Tradition: Zeitqualität, Seele, Wohltäter und Übeltäter, der Blick eines Planeten, Guru | nur Begriffe, die in der Wissensbasis stehen; Karma und Dharma erst, wenn die Wissensbasis sie erklärt |
-| Bilder der Tradition: Jupiter als Guru, der Blick eines Planeten, Rahu und Ketu als Schattenplaneten | keine frei erfundenen Bilder |
-| Der Himmel in seiner Vollkommenheit | das Leben der Lesenden wird nicht geschönt |
-| Gefühl und Wärme | sie kommen aus der Konstellation, nicht aus erfundenen Personen oder Kundenstimmen |
+## 4 Katalog: was verboten ist
 
-„Spannend“ ist verboten, „wertvoll“ erlaubt: „spannend“ verspricht Erregung, die der ruhige Ton nicht will; „wertvoll“ passt zur Ruhe, wenn es begründet ist.
+Prüfliste für jeden Text. Feste Wendungen aus 3 gehen den Wortlisten in 4.1 vor; die Muster in 4.2
+bis 4.4 und die Grenzen aus 2 und 3 gelten streng. `scripts/pruefe-texte.mjs` findet einen Teil;
+den Rest prüfst du Satz für Satz.
 
-## 4 Was verboten bleibt
+### 4.1 Wörter
 
-Dieser Katalog ist Richtlinie und Prüfliste für jeden Text. Wo er mit der Psychologie aus Datei 15 kollidiert, gilt Datei 15, solange die Ethik-Grenzen halten. Streng verboten bleiben die strukturellen KI-Muster (4.2 bis 4.4) und die Grenzen aus 2 und 2a. Einen Teil davon findet `scripts/pruefe-texte.mjs`; was es nicht findet, steht in `docs/durchsetzung.md`. Alles andere prüfst du selbst, Satz für Satz.
-
-### 4.1 Wörter und Wendungen
-
-- **Leere Wörter ohne Anker:** „spannend“, „besonders“, „wichtig“, „magisch“, „einzigartig“, „nachhaltig“, „zukunftsfähig“, „Innovation“, „Transformation“, „Potenziale heben“, „wirklich“ als Füllwort.
-- **Werbepathos:** „bahnbrechend“, „revolutionär“, „einmalig“, „unglaublich“.
-- **Horoskop-Wendungen ohne Anker:** „Energien“, „lädt dich ein“, „innere Stimme“, „Du darfst …“, „Impulse“, „loslassen“, „Neuanfang“, „Klarheit“. Diese Wörter klingen nach KI, weil KI und Horoskop dasselbe wollen: den Lesenden gefallen. Sie sind deshalb nicht verboten, aber sie brauchen einen Planeten, ein Haus oder ein Datum im selben Satz und kommen höchstens einmal je Abschnitt vor.
-- **Magazin-Horoskop:** „die Sterne stehen günstig“, „Amor“, „Venus küsst dich“, „Glückspilz“, „Dein Liebesleben bekommt Schwung“, „Du schwebst auf Wolke sieben“.
-- **Deutsche KI-Füllwörter:** „zudem“, „darüber hinaus“, „insbesondere“, „maßgeblich“, „essenziell“, „von zentraler Bedeutung“.
-- **KI-Lieblingswörter:** „eintauchen“, „Reise“ (für das Leben), „Kompass“, „Facetten“, „vielschichtig“, „nahtlos“, „Raum geben“, „Raum halten“, „achtsam“, „auf Augenhöhe“, „Mehrwert“, „Potenziale entfalten“, „transformativ“, „Schlüssel zu“, „Rückenwind“.
-- **New-Age-Formeln:** „das Universum schickt dir“, „manifestieren“, „Schwingungen“, „Vibes“, „Lichtarbeit“, „kosmische Energie“. Sie stammen nicht aus dem Jyotish und klingen nach Billig-Horoskop.
-- **Ironiesignale (I4):** Anführungszeichen um Fachbegriffe, „angeblich“, „laut Astrologen“, „wer daran glaubt“.
-- **Fatalismus:** „Du wirst …“, „wird dir“, „wird geschehen“, „Bestimmung“ im Sinn von Unausweichlichkeit, Ankündigungen von Ereignissen.
-- **Angstwörter als Aufmacher:** „Achtung“, „Vorsicht“, „Gefahr“, „Warnung“.
-- **Absicherungsketten:** mehr als zwei Wörter wie „kann“, „könnte“, „vielleicht“, „möglicherweise“ in einem Absatz.
+- **Leer ohne Anker:** „spannend“, „besonders“, „wichtig“, „magisch“, „einzigartig“, „nachhaltig“,
+  „zukunftsfähig“, „Innovation“, „Transformation“, „Potenziale“, „wirklich“ als Füllwort.
+- **Werbepathos:** „bahnbrechend“, „revolutionär“, „einmalig“, „unglaublich“, „eine ganz besondere Woche“.
+- **Horoskop-Wendungen:** „Energien“, „lädt dich ein“, „innere Stimme“, „Du darfst …“, „Impulse“,
+  „loslassen“, „Neuanfang“, „Klarheit“. Nur mit Planet, Haus oder Datum im selben Satz, höchstens
+  eine je Abschnitt; ein Eintrag der Lebenssätze ist ein Abschnitt.
+- **Magazin-Horoskop:** „die Sterne stehen günstig“, „Amor“, „Venus küsst dich“, „Glückspilz“, „Wolke sieben“.
+- **KI-Füllwörter:** „zudem“, „darüber hinaus“, „insbesondere“, „maßgeblich“, „essenziell“, „von zentraler Bedeutung“.
+- **KI-Lieblingswörter:** „eintauchen“, „Reise“ (für das Leben), „Kompass“, „Facetten“, „vielschichtig“,
+  „nahtlos“, „Raum geben“, „achtsam“, „auf Augenhöhe“, „Mehrwert“, „transformativ“, „Schlüssel zu“, „Rückenwind“.
+- **New Age:** „das Universum schickt dir“, „manifestieren“, „Schwingungen“, „Vibes“, „kosmische Energie“.
+- **Ironie (I4):** Anführungszeichen um Fachbegriffe, „angeblich“, „sogenannt“, „laut Astrologen“,
+  „wer daran glaubt“, „zum Spaß“, „zur Unterhaltung“.
+- **Fatalismus:** „wird geschehen“, „unausweichlich“, „Bestimmung“ als Unausweichlichkeit. „Du wirst“
+  nur für die überraschend konkrete Vorhersage aus 3, höchstens zweimal je Text.
+- **Angstwörter:** „Achtung“, „Vorsicht“, „Gefahr“, „Warnung“.
 
 ### 4.2 Satzmuster
 
-- **„Nicht nur …, sondern auch …“** Zwei eigene Aussagen machen.
-- **Kontrastfiguren:** „Es geht nicht um X. Es geht um Y.“, „…, nicht …“ am Satzende, „X wiegt mehr als Y“. Nur die Wortform ist mechanisch findbar.
-- **Frage als erster Satz** und rhetorische Fragen mit sofortiger Antwort („Das Ergebnis? …“).
-- **„X steht für Y“** als Ersatz für eine Beschreibung. In Fachaussagen lieber „ist das Haus der …“.
-- **Gemeinsamkeits-Appelle:** „Lass uns gemeinsam …“, „Wir alle kennen …“.
-- **Anmoderation:** „Hier einige Hinweise“, „Schauen wir uns an“, „Kurz gesagt“, „Letztlich“, „Und genau das …“, „Hier kommt X ins Spiel“.
-- **Doppelpunkt-Enthüllung:** „Das Geheimnis: …“, „Die Folge: …“. Höchstens ein Doppelpunkt je Absatz.
-- **Satzfragmente als Effekt:** „Klarheit. Tiefe. Wandel.“
-- **Merksatz am Abschnittsende:** ein runder Schlusssatz, der das Gesagte noch einmal verpackt, besonders als Paarformel aus abstrakten Wörtern („mit Ernst und Zuversicht“). Auch Lebenssätze sind keine Kalendersprüche.
+- „Nicht nur …, sondern auch …“
+- Kontrastfiguren: „Es geht nicht um X. Es geht um Y.“, „…, nicht …“ am Satzende.
+- Frage als erster Satz, rhetorische Frage mit sofortiger Antwort.
+- „X steht für Y“ statt einer Beschreibung; besser „ist das Haus der …“.
+- Gemeinsamkeits-Appelle („Lass uns gemeinsam“, „Wir alle kennen“), Anmoderation („Hier kommt“,
+  „Kurz gesagt“, „Letztlich“, „Und genau das“).
+- Doppelpunkt-Enthüllung („Das Geheimnis: …“); höchstens ein Doppelpunkt je Absatz.
+- Satzfragmente als Effekt („Klarheit. Tiefe. Wandel.“).
+- Merksatz am Abschnittsende, besonders als Paarformel („mit Ernst und Zuversicht“). Lebenssätze
+  sind keine Kalendersprüche.
 
 ### 4.3 Aufbau
 
-- **Dreiklang:** drei gleich gebaute Glieder, Adjektive oder Absätze. Eine Dreierreihe ist erlaubt, wenn die Sache drei Teile hat, aber nicht zweimal im selben Absatz. Die Konstellation bestimmt die Zahl.
-- **Schema Einleitung, Punkte, Zusammenfassung, Ausblick.** Ein Abschnitt endet mit der letzten relevanten Information. Zusammenfassungen sind erlaubt, wo sie Orientierung geben, etwa im Kasten „Worauf dieser Text beruht“.
-- **Künstlicher Spannungsbogen** und Cliffhanger.
-- **Gleich gebaute Abschnitte:** gleiche Länge, gleiche Satzfolge, gleicher Einstieg über alle Themen hinweg.
-- **Zwölf ähnliche Texte:** Zwei Mondzeichen mit fast gleichem Text sind ein Fehler (docs/wissen, Datei 07).
-- **Dieselbe Deutung Woche für Woche:** Saturn bleibt rund zweieinhalb Jahre in einem Zeichen. Ein langsamer Planet wird nur Thema, wenn sich an ihm etwas ändert (Station, Zeichen- oder Nakshatra-Wechsel, Doppeltransit, neuer Blick) oder wenn sonst wenig geschieht, und dann mit neuen Sätzen.
+- Dreiklang, außer die Sache hat drei Teile; nie zweimal im selben Absatz.
+- Schema Einleitung, Punkte, Zusammenfassung, Ausblick. Ein Abschnitt endet mit der letzten
+  relevanten Information.
+- Spannungsbogen und Cliffhanger.
+- Gleich gebaute Abschnitte, gleicher Einstieg, gleiche Satzfolge; in einer Bibliothek kein
+  Einstieg in mehr als jedem zehnten Eintrag.
+- Zwölf ähnliche Texte einer Woche; dieselbe Deutung Woche für Woche.
 
-### 4.4 Satzzeichen und Form
+### 4.4 Form
 
-- **Gedankenstriche** im Fließtext.
-- **Ausrufezeichen.**
-- **Emojis und Symbol-Deko** im Satz. Tierkreis- und Planetensymbole nur als Gestaltung.
-- **Fettdruck im Fließtext.**
+Keine Gedankenstriche im Fließtext, keine Ausrufezeichen, keine Emojis oder Symbole im Satz, kein
+Fettdruck im Fließtext.
 
-### 4.5 Tonfall und Inhalt
+### 4.5 Inhalt
 
-- **Glatte Sätze:** jeder Satz gleich lang und gleich rund.
-- **Weichgespült:** keine Position. Der Text sagt klar, welches Thema diese Woche das stärkste ist.
-- **Alles gleich wichtig:** Das stärkste Thema steht vorn und bekommt den meisten Raum.
-- **Barnum-Sätze ohne Anker:** Aussagen, die auf jeden zutreffen und keine Einzelheit dieses Mondzeichens und Zeitraums enthalten („Du sehnst dich nach Anerkennung“, „In deinen Beziehungen zählt, was verlässlich ist“). Probe: Fehlen Planet, Haus und Datum, oder würde der Satz auch zu einem anderen Planeten im selben Haus passen? Dann ist er zu allgemein.
-- **Nur Erwartbares:** Der Text nennt die Einzelheit, die diese Woche von anderen unterscheidet (Station, Doppeltransit, Neumond).
-- **Informationsarme Absätze:** Ein Absatz ohne neuen Fakt oder neue Deutung wird gestrichen.
-- **Kindliche Vereinfachung:** Fachbegriffe werden erklärt, nicht vermieden.
-- **Erfundene Bilder und Beispiele:** keine Vergleiche ohne Herkunft aus der Tradition, keine ausgedachten Lebenssituationen der Lesenden.
+- Glatte, gleich lange Sätze; Weichgespültes ohne Position; alles gleich wichtig (das stärkste Thema
+  steht vorn und bekommt den meisten Raum).
+- Barnum-Sätze ohne Anker. Probe: Fehlen Planet, Haus und Datum, oder passt der Satz auch zu einem
+  anderen Planeten im selben Haus? Dann ist er zu allgemein.
+- Absätze ohne neuen Fakt oder neue Deutung.
+- Kindliche Vereinfachung statt erklärter Fachbegriffe.
+- Erfundene Bilder ohne Herkunft aus der Tradition, ausgedachte Lebenssituationen.
 
 ## 5 Vorrang vor der Wissensbasis
 
-Wo die Wissensbasis anderes sagt, gilt für Himmelsführer dieser Stil:
+Wo `docs/wissen/` anderes sagt, gilt:
 
-- **Anrede:** Du, auf der ganzen Website.
-- **Vokabular und Superlative:** gewollt, mit Beleg.
-- **Feste Aussagen:** erlaubt, außer bei Geld, Gesundheit, Recht, Tod, Aussagen über andere Menschen und Schwerem.
-- **Wertung:** Die Texte geben die Wertung der Gochara-Lehre in beide Richtungen wieder, immer als „gilt als“, bei einem positiven Grundton von etwa vier zu fünf (docs/wissen, Datei 15), schwierige Stellungen immer mit konstruktiver Nutzung.
-- **Gesundheit und Geld:** werden gedeutet, mit allgemeinen, unbedenklichen Anregungen; Diagnosen und Finanzberatung bleiben verboten (docs/wissen, Datei 09, Regel I3).
-- **Fachbegriffe:** ausdrücklich erwünscht, jeweils erklärt.
-- **Eckige Häuser:** Die Stärke der Häuser 1, 4, 7 und 10 gilt vom Aszendenten aus und wird vom Mondzeichen aus nicht verwendet, bis die Wissensbasis es klärt.
+- **Anrede:** Du. **Fachbegriffe, Vokabular, Superlative:** erwünscht, mit Beleg.
+- **Feste Aussagen:** erlaubt, außer in den Bereichen aus 2.
+- **Wertung:** beide Richtungen, „gilt als“, Grundton vier zu fünf.
+- **Gesundheit und Geld:** gedeutet, mit unbedenklichen Anregungen.
+- **Themenwahl und Länge des Wochenhoroskops:** nach `wochenhoroskop.md` (Jyotish-Rangfolge mit
+  Doppeltransit, 200 bis 350 Wörter), nicht nach Datei 07.
+- **Eckige Häuser:** Die Stärke der Häuser 1, 4, 7 und 10 wird vom Mondzeichen aus nicht verwendet.
+- **Mondzeichen erklären:** auf den Seiten (`seitentexte.md`), nicht in jedem Wochentext.

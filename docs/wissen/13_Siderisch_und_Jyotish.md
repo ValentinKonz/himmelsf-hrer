@@ -13,7 +13,7 @@ Entscheidung vom 9.12.2026: **Das Produkt arbeitet siderisch und orientiert sich
 Es gibt mehrere Ayanamsa-Varianten. Für eine Orientierung an der indischen Tradition ist **Lahiri (Chitrapaksha)** die richtige Wahl:
 
 - **Definition:** Der Stern Spica (Sanskrit *Chitra*) steht bei genau 180° siderischer Länge, also 0° Waage.
-- **Herkunft:** Empfohlen vom Calendar Reform Committee, das der wissenschaftliche Forschungsrat der indischen Regierung 1952 unter dem Physiker Meghnad Saha einsetzte. Der Bericht erschien 1955. Der neue Nationalkalender gilt seit 21. März 1956. N. C. Lahiri war Sekretär des Komitees.
+- **Herkunft:** Empfohlen vom Calendar Reform Committee, das der wissenschaftliche Forschungsrat der indischen Regierung 1952 unter dem Physiker Meghnad Saha einsetzte. Der Bericht erschien 1955. Der neue Nationalkalender gilt seit 22. März 1957 (1. Chaitra 1879 Saka). N. C. Lahiri war Sekretär des Komitees.
 - **Verbreitung:** Mit großem Abstand das häufigste System in Indien.
 - **Werte:** ca. 23,857° zum 1.1.2000 (J2000), ca. 24,23° im Jahr 2027, wächst um ca. 50,29 Bogensekunden pro Jahr.
 - **Kritik** [Konvention]: Spica steht tatsächlich etwas vor 0° Waage. Es gibt Varianten wie "True Chitrapaksha" mit nur winzigem Unterschied. Für Horoskope spielt das keine Rolle.

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Prüft die Dokumentation gegen die Regeln A5, A6, R2, R3 und R4 aus AGENTS.md.
+// Prüft die Dokumentation gegen die Regeln A5, A6, R2, R3 und R4 aus AGENTS.md, dazu das Budget
+// je Skill unter .claude/skills/.
 //
 // Der Lesepfad (CLAUDE.md, AGENTS.md, Landkarte, ein Regelblatt) liegt mit 12 KB bewusst unter
 // der Summe der Einzelbudgets: Sonst könnte er nie anschlagen (ADR-001).
@@ -29,6 +30,7 @@ export const BUDGET = {
   adr: 4000,
   backlog: 20000,
   backlogZeile: 400,
+  skill: 40000,
 };
 
 const AGENTS = "AGENTS.md";
@@ -62,6 +64,8 @@ const CHRONIKMUSTER = [
 
 const istRegelblatt = (pfad) => /^docs\/regeln\/[^/]+\.md$/.test(pfad);
 const istAdr = (pfad) => /^docs\/adr\/[^/]+\.md$/.test(pfad);
+// Ein Skill ist ein Ordner unter .claude/skills/; sein Budget gilt für alle Markdown-Dateien darin.
+const skillOrdner = (pfad) => pfad.match(/^\.claude\/skills\/[^/]+\//)?.[0];
 const istArchiv = (pfad) => pfad.startsWith("docs/archiv/");
 const istWissen = (pfad) => pfad.startsWith("docs/wissen/") && pfad !== WISSEN_INDEX;
 const istPflichtdokument = (pfad) =>
@@ -171,6 +175,14 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
     }
   }
   for (const pfad of [...dateien.keys()].filter(istAdr)) grenze(pfad, BUDGET.adr);
+  const skills = new Map();
+  for (const pfad of dateien.keys()) {
+    const ordner = skillOrdner(pfad);
+    if (ordner) skills.set(ordner, (skills.get(ordner) ?? 0) + groesse(pfad));
+  }
+  for (const [ordner, summe] of skills) {
+    if (summe > BUDGET.skill) befund("Budget", ordner, `Skill ${summe} B, erlaubt ${BUDGET.skill} B`);
+  }
 
   // A5: Landkarte vollständig.
   const zielmenge = (pfad) =>

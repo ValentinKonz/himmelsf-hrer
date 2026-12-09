@@ -18,8 +18,8 @@ heißt: Der Prüfer-Agent (B1) und Valentin achten darauf, kein Skript. `pruefe-
 | A7 | `.gitignore` für `.env` | Datei | Schlüssel in Code oder anderen Dateien |
 | A8 | — | nur Review | geänderte Adressen ohne Weiterleitung |
 | R1 | — | nur Review | Regeln ohne echten Anlass |
-| R2 | `pruefe-doku`: Regel-IDs beidseitig gegen diese Datei; fette IDs nur in `AGENTS.md` und `docs/regeln/`; keine ID verschwindet gegenüber dem Zielzweig; Gestrichenes nennt ein ADR | CI | Regeln ohne ID; ein ADR mit vorgeschobenem Grund |
-| R3 | `pruefe-doku`: Budgets je Datei und Lesepfad; `.github/CODEOWNERS` markiert die Dateien | CI für Budgets; Freigabe nur Review | Anhebung im selben PR: Agenten arbeiten mit Valentins GitHub-Konto, kein GitHub-Schutz kann sie von ihm unterscheiden (OP-8) |
+| R2 | `pruefe-doku`: Regel-IDs beidseitig gegen diese Datei; fette IDs nur in `AGENTS.md` und `docs/regeln/` (Skills haben keine eigenen); keine ID verschwindet gegenüber dem Zielzweig; Gestrichenes nennt ein ADR | CI | Regeln ohne ID; ein ADR mit vorgeschobenem Grund |
+| R3 | `pruefe-doku`: Budgets je Datei, Lesepfad und Skill; `.github/CODEOWNERS` markiert die Dateien | CI für Budgets; Freigabe nur Review | Anhebung im selben PR: Agenten arbeiten mit Valentins GitHub-Konto, kein GitHub-Schutz kann sie von ihm unterscheiden (OP-8) |
 | R4 | `pruefe-doku`: keine Regel-IDs und keine Verweise auf Regeldateien oder Regelblattnamen unter `docs/wissen/` | CI | Regeln in freier Formulierung; Nicht-Markdown-Dateien |
 | B1 | Subagent `reviewer` nur mit Lesewerkzeugen | Werkzeugliste | Start als allgemeiner Agent oder aus einer Sitzung außerhalb des Repos; ob der Auftrag frei von Fazit ist |
 | B2 | — | nur Review | eine vierte Runde |
@@ -28,15 +28,15 @@ heißt: Der Prüfer-Agent (B1) und Valentin achten darauf, kein Skript. `pruefe-
 | I1 | — | nur Review | erfundene Fakten |
 | I2 | — | nur Review | Deutungen gegen die Wissensbasis |
 | I3 | — | nur Review | Handlungsanweisungen |
-| I4 | — | nur Review | Ironiesignale |
+| I4 | `pruefe-texte`: Ironiewörter | Selbstprüfung des Agenten, Zweitprüfung im Job | Anführungszeichen um Fachbegriffe |
 | I5 | — | nur Review | Inhalte unter `docs/` |
 | I6 | `pruefe-texte`: Sie-Anrede | Selbstprüfung des Agenten, später Job | Anrede in Bildern und Metadaten |
 | I7 | — | nur Review | allgemeine Sätze ohne Planet, Haus oder Datum |
-| I8 | `pruefe-texte`: Wortlisten Geld und Gesundheit | Selbstprüfung des Agenten, später Job | Zusagen in freier Formulierung |
+| I8 | `pruefe-texte`: Wortteile Geld, Gesundheit, Tod, Recht, andere Menschen; Geldzusagen je Satz | Zweitprüfung im Job (I12) | Zusagen und Aussagen über andere ohne Listenwort |
 | I9 | — | nur Review | einseitige Wertung, Verhältnis positiv zu belastend |
-| I10 | — | nur Review | vorgetäuschte Kenntnis, Abhängigkeit, Altersannahmen |
+| I10 | `pruefe-texte`: feste Wendungen | Zweitprüfung im Job (I12), sonst Review | vorgetäuschte Kenntnis in freier Formulierung |
 | I11 | `pruefe-texte`: Gedankenstrich, Ausrufezeichen, Wortmuster aus dem Katalog | Selbstprüfung des Agenten, später Job | Dreiklang, Rhythmus, gleich gebaute Abschnitte |
-| I12 | Job ruft `pruefe-texte` vor dem Speichern | erst mit dem Job | Texte, die an ihm vorbei veröffentlicht werden |
+| I12 | `pruefe-texte` mit Formprüfung; Zweitprüfung im Job | erst mit dem Job (OP-12) | Texte, die am Job vorbei veröffentlicht werden |
 | C1 | — | nur Review, später Lint | toter Code |
 | C2 | — | nur Review, später Lint | verschluckte Fehler |
 | C3 | — | nur Review | Abhängigkeit ohne Angaben |

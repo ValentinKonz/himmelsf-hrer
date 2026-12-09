@@ -23,9 +23,12 @@ Die Haltung steht in `AGENTS.md` (H1); hier steht, wie sie umgesetzt wird.
 - **I7** Jeder Satz, der etwas Allgemeines berührt, trägt eine Einzelheit, die nur zu diesem
   Mondzeichen und Zeitraum passt: Planet, Haus oder Datum. Ein Satz, der auf alle passt und keine
   solche Einzelheit hat, wird gestrichen.
-- **I8** Feste Aussagen über das Leben sind erlaubt. Bei Geld, Gesundheit, Recht, Tod, anderen
-  Menschen und allem Schweren steht die Möglichkeitsform, ohne Zusage. Geld und Gesundheit werden
-  gedeutet, aber nur mit allgemeinen Anregungen, die für jeden unbedenklich sind.
+- **I8** Feste Aussagen über das Leben sind erlaubt. Bei Geld, Gesundheit und allem Schweren steht
+  die Möglichkeitsform, ohne Zusage; über andere Menschen ebenso, und nie über deren Verhalten,
+  Gefühle oder Absichten. Tod und Recht sind kein Thema. Geld und Gesundheit werden gedeutet, aber
+  nur mit allgemeinen Anregungen, die für jeden unbedenklich sind. Ein- bis zweimal je
+  Wochenhoroskop ist eine harmlose, absurd konkrete Vorhersage erlaubt („Am Drucker lernst du eine
+  aufregende Person kennen“), nie in diesen Bereichen.
 - **I9** Die Wertung der Gochara-Lehre steht in beide Richtungen da, als Aussage der Lehre
   („gilt als“), nie als Urteil. Der Grundton ist positiv, etwa vier von fünf Aussagen; Belastendes
   bekommt immer eine konstruktive Nutzung.
@@ -34,4 +37,7 @@ Die Haltung steht in `AGENTS.md` (H1); hier steht, wie sie umgesetzt wird.
 - **I11** Keine KI-Muster: keine Gedankenstriche im Fließtext, keine Ausrufezeichen, kein „nicht
   nur … sondern auch“, keine gleich gebauten Abschnitte. Den vollständigen Katalog und den Stil
   führt der Skill [`.claude/skills/himmelsfuehrer-texte/`](../../.claude/skills/himmelsfuehrer-texte/SKILL.md).
-- **I12** Ein Text, der ohne Durchsicht veröffentlicht wird, besteht vorher `pruefe-texte`.
+- **I12** Ein Text, der ohne Durchsicht veröffentlicht wird, besteht vorher `pruefe-texte` und eine
+  Zweitprüfung: einen eigenen Modellaufruf, der nur den Text und die Prüfliste aus dem Skill bekommt.
+  Ein Nein oder ein Fehler sperrt den Text. Dann erscheint kein neuer Text, und Valentin bekommt eine
+  Meldung; der Schreiber bessert nicht nach, bis die Prüfung schweigt.

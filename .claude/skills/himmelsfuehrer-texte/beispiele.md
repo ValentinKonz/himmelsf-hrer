@@ -4,11 +4,11 @@ Muster für Ton und Aufbau, nicht zum Abschreiben. Alle Stände stammen aus den 
 
 ## 1 Wochenhoroskop: Mondzeichen Jungfrau (Kanya), Woche vom 7. bis 13. Dezember 2026
 
-Der Agent wählt nach der Gewichtung aus Datei 07 höchstens drei Themen und benennt sie nach dem Lebensbereich des Hauses. Diese Woche zeichnen zwei Stationen aus: Saturn wird am 11. Dezember direktläufig, Jupiter am 13. Dezember rückläufig (Datei 11). Dazu kommt der Neumond im dritten Haus. Venus im zweiten Haus kommt diesmal nicht zum Zug; der Zeichenwechsel des Rahu (mittlerer Knoten) um den 5. Dezember fiel in die Vorwoche.
+Der Agent wählt nach der Rangfolge in `wochenhoroskop.md` höchstens drei Themen und benennt sie nach dem Lebensbereich des Hauses. Diese Woche zeichnen zwei Stationen aus: Saturn wird am 11. Dezember direktläufig, Jupiter am 13. Dezember rückläufig (Datei 11). Dazu kommt der Neumond im dritten Haus. Venus im zweiten Haus kommt diesmal nicht zum Zug.
 
 **Partnerschaft**
 
-Am Freitag kommt Saturn in den Fischen zum Stillstand und läuft danach wieder direkt, nach viereinhalb Monaten Rückläufigkeit. Die Fische sind von deinem Mondzeichen aus das siebte Haus, das Haus der Partnerschaft. Von dort richtet Saturn seinen Blick, im Jyotish Drishti genannt, genau auf dein Mondzeichen, und dieser Blick gilt in der Lehre als belastend. Stationen gelten als besonders intensive Zeitpunkte. In den Monaten der Rückläufigkeit stand das Überprüfen im Vordergrund. Ab Freitag geht wieder voran, was in einer Verbindung geprüft worden ist. Vielleicht hast du in den letzten Monaten öfter abgewogen, als dir lieb war. Mit Saturns Umkehr ist die Zeit reif für eine Zusage, die du lange vor dir hergeschoben hast.
+Am Freitag kommt Saturn in den Fischen zum Stillstand und läuft danach wieder direkt, nach viereinhalb Monaten Rückläufigkeit. Die Fische sind von deinem Mondzeichen aus das siebte Haus, das Haus der Partnerschaft. Von dort richtet Saturn seinen Blick, im Jyotish Drishti genannt, genau auf dein Mondzeichen, und dieser Blick gilt in der Lehre als belastend. Stationen gelten als besonders intensive Zeitpunkte. Eine Rückläufigkeit des Saturn gilt in der Lehre als Zeit des Überprüfens. Was in einer Verbindung geprüft worden ist, kann ab Freitag wieder vorangehen. Saturn macht im siebten Haus verbindlich, was trägt, und so eignet sich die Zeit nach seiner Umkehr für klare Absprachen.
 
 **Zuhause und Familie**
 
@@ -16,7 +16,7 @@ Zwei Tage später kehrt Jupiter im Löwen um. Er bleibt bis zum 13. April rückl
 
 **Austausch und Lernen**
 
-Der Neumond vom Mittwoch steht in deinem dritten Haus, zusammen mit Sonne und Merkur, dem Herrscher deines Mondzeichens. Nach der Gochara-Lehre, der Deutung der laufenden Planeten vom Mondzeichen aus, gilt die Sonne hier als günstig. Mars sieht mit seinem vierten Blick aus dem Löwen in dasselbe Haus. Gespräche und Briefe, die du jetzt beginnst, bekommen dadurch Kraft. Wenn du im Eifer gern schneller antwortest als überlegst, schlaf über eine wichtige Nachricht lieber eine Nacht.
+Der Neumond vom Mittwoch steht in deinem dritten Haus, zusammen mit Sonne und Merkur, dem Herrscher deines Mondzeichens. Nach der Gochara-Lehre, der Deutung der laufenden Planeten vom Mondzeichen aus, gilt die Sonne hier als günstig. Am Mittwoch, dem Tag des Merkur, wirst du einen Brief in der Hand halten, über den du lange lächelst. Mars sieht mit seinem vierten Blick aus dem Löwen in dasselbe Haus. Sein Blick gilt als belastend und bringt Tempo in Gespräche und Nachrichten, auch Hektik und Streitlust. Nutzen lässt sich dieses Tempo für Gespräche, die du lange beginnen wolltest. Eine wichtige Nachricht kann eine Nacht liegen, bevor du sie abschickst.
 
 *Worauf dieser Text beruht:* Saturn wird am 11.12. direktläufig (13° 42′ Fische, Uttara Bhadrapada, 7. Haus, Drishti auf das Mondzeichen). Jupiter wird am 13.12. rückläufig (2° 46′ Löwe, Magha, 12. Haus); Jupiter und Saturn aspektieren Schütze (4. Haus, Doppeltransit). Neumond am 9.12. in Skorpion (3. Haus) mit Sonne (23° 11′, Jyeshtha) und Merkur (10° 33′, Anuradha); Mars (10° 38′ Löwe) aspektiert Skorpion. Stände vom 9.12.2026, 12 Uhr Weltzeit, siderisch nach Lahiri, Häuser vom Mondzeichen.
 
@@ -29,8 +29,8 @@ Dein Charme wirkt am leichtesten, wenn du mit einem anderen Menschen etwas gemei
 *Begründung:* Bei deiner Geburt stand Venus im siebten Haus von deinem Mondzeichen aus. Charme und die Freude an der Zusammenarbeit gelten als ihre konstruktiven Seiten, und das siebte Haus ist das Haus des Gegenübers.
 
 **Weg · Saturn im 10. Haus vom Mondzeichen**
-Dein beruflicher Weg verlangt Geduld; Anerkennung kann bei dir mit jeder Verantwortung wachsen, die du übernimmst.
-*Begründung:* Saturn, der langsamste der neun Grahas, stand bei deiner Geburt im zehnten Haus von deinem Mondzeichen, dem Haus von Beruf und Ansehen. In der Lehre ist er der Planet von Zeit und Reife. Im zehnten Haus gilt er als Stellung, in der sich Leistung auszahlt.
+Dein Weg verlangt Geduld; Anerkennung kann bei dir mit jeder Verantwortung wachsen, die du übernimmst.
+*Begründung:* Saturn ist in der Lehre der Planet von Zeit und Reife, von Aufbau und Prüfung. Bei deiner Geburt stand er im zehnten Haus von deinem Mondzeichen, dem Haus von Beruf und Ansehen. Dort verbindet ihn die Lehre mit Verantwortung und mit Leistung, die sich auszahlt.
 
 **Werte · Jupiter im 2. Haus vom Mondzeichen**
 Großzügigkeit gehört zu deinen Werten, und deine Begabungen können zur Quelle deines Einkommens werden.
@@ -41,7 +41,8 @@ Großzügigkeit gehört zu deinen Werten, und deine Begabungen können zur Quell
 **Startseite, unter dem Leitsatz**
 Himmelsführer berechnet den Himmel deiner Geburt nach der indischen Tradition, siderisch nach Lahiri und gedeutet von deinem Mondzeichen aus. Gib dein Geburtsdatum ein. Mit Uhrzeit und Ort wird dein Himmel genauer.
 
-**Knopf:** Meinen Himmel berechnen
+**Knopf**
+Meinen Himmel berechnen
 
 **Rückfrage zur Geburtszeit**
 Am Tag deiner Geburt wechselte der Mond um 15:20 Uhr Ortszeit vom Krebs in den Löwen. Dein Mondzeichen hängt deshalb an der Uhrzeit. Wurdest du vorher oder nachher geboren?
@@ -60,7 +61,7 @@ Bitte gib Tag, Monat und Jahr deiner Geburt an.
 ## 4 Lebensführung und Geld (Beispiele, Mondzeichen Jungfrau)
 
 **Lebensführung und Alltag**
-Jupiter und Mars richten aus dem Löwen ihren siebten Blick auf den Wassermann, dein sechstes Haus. Es ist das Haus des Arbeitsalltags und der Lebensführung. Jupiters Blick gilt als fördernd und steht in diesem Haus für Verbesserungen im Alltag, der Blick des Mars als belastend, mit viel Arbeit und Tempo. Achte in diesen Wochen auf deinen Körper. Ein fester Tagesrhythmus mit Zeit für Bewegung kann beiden Kräften eine gute Form geben.
+Jupiter und Mars richten aus dem Löwen ihren siebten Blick auf den Wassermann, dein sechstes Haus. Es ist das Haus des Arbeitsalltags und der Lebensführung. Jupiters Blick gilt als fördernd und bringt in diesem Haus Verbesserungen im Alltag, der Blick des Mars als belastend, mit viel Arbeit und Tempo. Achte in diesen Wochen auf deinen Körper. Ein fester Tagesrhythmus mit Zeit für Bewegung kann beiden Kräften eine gute Form geben.
 
 **Einkommen und Besitz**
 Venus steht in der Waage, ihrem eigenen Zeichen, und durchläuft dein zweites Haus, das Haus von Einkommen und Besitz. Im eigenen Zeichen gilt ihre Wirkung als deutlich und konstruktiv. Die Zeit eignet sich, über dein Einkommen zu sprechen, etwa mit deiner Chefin oder deinem Chef über das Gehalt.

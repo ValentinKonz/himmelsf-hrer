@@ -82,6 +82,20 @@ test("Budget: Lesepfad über der Grenze, obwohl jede Datei einzeln passt", () =>
   assert.ok(!befunde.some((b) => b.pruefung === "Budget" && !/Lesepfad/.test(b.text)));
 });
 
+test("Budget: Skill über der Grenze, obwohl jede Datei klein ist", () => {
+  const dateien = intakt();
+  dateien.set(".claude/skills/texte/SKILL.md", "x".repeat(BUDGET.skill / 2));
+  dateien.set(".claude/skills/texte/stil.md", "x".repeat(BUDGET.skill / 2 + 1));
+  assert.ok(lauf(dateien).befunde.some((b) => b.pruefung === "Budget" && b.datei === ".claude/skills/texte/"));
+});
+
+test("Budget: zwei Skills zählen getrennt", () => {
+  const dateien = intakt();
+  dateien.set(".claude/skills/a/SKILL.md", "x".repeat(BUDGET.skill - 10));
+  dateien.set(".claude/skills/b/SKILL.md", "x".repeat(BUDGET.skill - 10));
+  assert.ok(!lauf(dateien).befunde.some((b) => b.pruefung === "Budget"));
+});
+
 test("Budget: ADR über der Grenze", () => {
   const dateien = intakt();
   dateien.set("docs/adr/ADR-001-x.md", "x".repeat(BUDGET.adr + 1));
