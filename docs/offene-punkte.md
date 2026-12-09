@@ -14,5 +14,4 @@ höchstens 400 Zeichen: ein Satz, was offen ist, und ein Verweis.
 | OP-9 | Kennzeichnung KI-erzeugter Texte (KI-Verordnung Art. 50) mit H1 und I4 abstimmen. | Architektur |
 | OP-10 | Prüfen, ob Lovable `AGENTS.md` liest; sonst Haltung und Inhaltsregeln ins Lovable-Projektwissen spiegeln. | Architektur |
 | OP-11 | Wissensbasis ergänzen (Valentins Auftrag, R4): Nakshatra-Bedeutungen, Karma und Dharma, eckige Häuser vom Mondzeichen, Mond, Rahu und Ketu je Haus bei der Geburt, Gochara für Merkur und Venus bestätigen; bis dahin nutzt der Text-Agent sie nicht (ADR-002). | Inhalt |
-| OP-12 | Wochenhoroskop-Job: Prompt aus I1–I12, Skill (ohne seitentexte, lebenssaetze) und Tabellen aus 03, 04, 06, 07, 13 sowie 09 „Nie“; Gegenlesen, `pruefeText` als Modul, dann Zweitprüfung (I12). Fehlende Eingabe sperrt das Zeichen mit Meldung an Valentin. | Wochenhoroskop |
-| OP-13 | Lebenssätze: Häuser vom Mondzeichen (97 Einträge) oder bei Zeit und Ort vom Aszendenten (108); Entscheidung Valentin, passend zum Rechenkern. | Inhalt |
+| OP-12 | Wochenhoroskop-Job: Prompt aus I1–I12, Skill und Tabellen aus 03, 04, 06, 07, 13, 09 „Nie“; Gegenlesen, `pruefeText` als Modul, Zweitprüfung (I12) mit festem Modell, deren Gegenproben vor dem ersten Lauf grün. Gesperrt: nur der Himmel der Woche ohne Deutung. Fehlende Eingabe sperrt das Zeichen, Meldung an Valentin. | Wochenhoroskop |

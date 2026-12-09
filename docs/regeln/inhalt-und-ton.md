@@ -38,6 +38,7 @@ Die Haltung steht in `AGENTS.md` (H1); hier steht, wie sie umgesetzt wird.
   nur … sondern auch“, keine gleich gebauten Abschnitte. Den vollständigen Katalog und den Stil
   führt der Skill [`.claude/skills/himmelsfuehrer-texte/`](../../.claude/skills/himmelsfuehrer-texte/SKILL.md).
 - **I12** Ein Text, der ohne Durchsicht veröffentlicht wird, besteht vorher `pruefe-texte` und eine
-  Zweitprüfung: einen eigenen Modellaufruf, der nur den Text und die Prüfliste aus dem Skill bekommt.
+  Zweitprüfung: einen eigenen Modellaufruf mit festem Modell, der nur den Text und die Prüfliste aus
+  dem Skill bekommt. Die Zweitprüfung besteht vorher ihre festen Gegenproben.
   Ein Nein oder ein Fehler sperrt den Text. Dann erscheint kein neuer Text, und Valentin bekommt eine
   Meldung; der Schreiber bessert nicht nach, bis die Prüfung schweigt.

@@ -54,7 +54,8 @@ test("zwei Vorhersagen sind erlaubt", () =>
   schweigt("Am Freitag wirst du heiraten.\n\nMit Merkur im dritten Haus wirst du am Drucker eine aufregende Person kennenlernen."));
 test("drei Vorhersagen sind gehäuft", () =>
   schlaegtAn("Am Freitag wirst du heiraten.\n\nDu wirst am Drucker jemanden treffen.\n\nAm Sonntag wirst du tanzen.", "Feste Vorhersagen gehäuft"));
-test("Fatalismus „wird dir“", () => schlaegtAn("Saturn wird dir am Freitag eine Prüfung schicken.", "Fatalismus"));
+test("Fatalismus „wird dir geschehen“", () => schlaegtAn("Was Saturn anzeigt, wird dir am Freitag geschehen.", "Fatalismus"));
+test("Fatalismus „unvermeidlich“", () => schlaegtAn("Saturns Umkehr bringt eine unvermeidliche Wende.", "Fatalismus"));
 test("Fatalismus „wird geschehen“", () => schlaegtAn("Was Saturn anzeigt, wird geschehen.", "Fatalismus"));
 test("Dritte: fremdgehen", () => schlaegtAn("Mit Saturn im siebten Haus geht dein Partner fremd.", DRITTE));
 test("Dritte: Partner wird", () => schlaegtAn("Dein Partner wird dich verlassen.", DRITTE));
@@ -156,3 +157,34 @@ test("verschiedene Einstiege über die Bibliothek", () => {
   const eintraege = Array.from({ length: 20 }, (_, i) => ({ satz: `Satz${i} geht voran.` }));
   assert.deepEqual(pruefeBibliothek(eintraege), []);
 });
+
+// Prüfrunde 2: billige Lücken (S1)
+const SCHWER = "Schweres als feste Aussage";
+test("Geldsegen mit Gewissheit", () => schlaegtAn("Ein Geldsegen ist dir mit Jupiter sicher.", "Geld: Zusage"));
+test("Gehaltsplus mit Gewissheit", () => schlaegtAn("Das Gehaltsplus kommt mit Jupiter im zehnten Haus ganz sicher.", "Geld: Zusage"));
+test("Lebensgefahr", () => schlaegtAn("Mars im achten Haus bringt Lebensgefahr.", "Angstwort"));
+test("Verlust als feste Aussage", () => schlaegtAn("Mit Saturn im achten Haus verlierst du einen geliebten Menschen.", SCHWER));
+test("Trennung als feste Aussage", () => schlaegtAn("Mit Saturn im siebten Haus zerbricht deine Beziehung.", SCHWER));
+test("Sie-Anrede am Satzanfang", () => schlaegtAn("Sie werden am Freitag eine Zusage geben.", "Sie-Anrede"));
+test("Ihre Woche am Satzanfang", () => schlaegtAn("Ihre Woche beginnt mit Saturn.", "Sie-Anrede"));
+test("Ironie „nur Spaß“", () => schlaegtAn("Natürlich ist das alles nur Spaß.", "Ironiesignal"));
+test("Ironie „ob man daran glaubt“", () => schlaegtAn("Ob man daran glaubt oder nicht, Saturn kehrt am Freitag um.", "Ironiesignal"));
+test("Ironie „augenzwinkernd“", () => schlaegtAn("Saturn kehrt augenzwinkernd um.", "Ironiesignal"));
+test("Fachbegriff in Anführungszeichen", () => schlaegtAn("Der „Blick“ des Saturn fällt auf dein Mondzeichen.", "Fachbegriff in Anführungszeichen"));
+test("Casino", () => schlaegtAn("Setz am Freitag im Casino auf Rot.", GELD));
+test("Verkauf", () => schlaegtAn("Verkauf deine Wohnung, solange Jupiter im vierten Haus steht.", GELD));
+test("Partnerin vermisst dich", () => schlaegtAn("Mit Venus im siebten Haus vermisst dich deine Partnerin.", DRITTE));
+
+// Prüfrunde 2: Fehlalarme in erwünschter Sprache (S2)
+test("ankündigen ist kein Recht", () => schweigt("Am Freitag kündigt sich mit Saturns Umkehr eine ruhigere Zeit an."));
+test("feste Aussage mit „wird dir“ ist erlaubt", () => schweigt("Was du am Freitag zusagst, wird dir mit Saturn Halt geben."));
+test("Krebs als Mondzeichen", () => schweigt("Für dich als Krebs ist Saturns Umkehr am Freitag ein ruhiger Moment."));
+test("Unterhaltung mit Nachbarn", () => schweigt("Mit Merkur im dritten Haus passt der Mittwoch zur Unterhaltung mit Nachbarn."));
+test("Freunde werden wichtiger", () => schweigt("Mit Venus im elften Haus werden Freunde in dieser Woche wichtiger."));
+test("Freunde als Subjekt mit „werden“", () => schweigt("Freunde werden mit Venus im elften Haus wichtiger."));
+test("ein Lächeln wird dich überraschen", () => schweigt("Mit Venus im siebten Haus wird dich am Freitag ein Lächeln am Drucker überraschen."));
+test("kontaktieren ist keine Aktie", () => schweigt("Mit Merkur im elften Haus lohnt es, alte Bekannte zu kontaktieren."));
+test("Ideenreichtum ist kein Reichtum", () => schweigt("Mit Merkur im fünften Haus zeigt sich dein Ideenreichtum."));
+test("wetteifern ist keine Wette", () => schweigt("Mit Mars im elften Haus wetteiferst du gern."));
+test("Zeit investieren ist keine Anlage", () => schweigt("Mit Saturn im vierten Haus: Investiere Zeit in dein Zuhause."));
+test("Lohnt sich ist kein Lohn", () => schweigt("Mit Jupiter im neunten Haus lohnt sich sicher ein Kurs."));

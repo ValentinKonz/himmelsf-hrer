@@ -33,9 +33,10 @@ Satz braucht.
 - Gesundheit, angebunden an das 1. oder 6. Haus: nur allgemeine, für jeden unbedenkliche Anregungen
   („Achte in diesen Wochen auf deinen Körper“, Rhythmus, Bewegung, Ruhe, ausgewogenes Essen).
 - Geld und Beruf, angebunden an das 2., 10. oder 11. Haus: Anregungen („Die Zeit eignet sich, mit
-  deiner Chefin oder deinem Chef über das Gehalt zu sprechen“), nie eine Zusage.
+  deiner Chefin oder deinem Chef über das Gehalt zu sprechen“), nie eine Zusage von Geld,
+  Beförderung oder Stelle.
 - Verboten: Diagnosen, Krankheits- und Unfallprognosen, Medikamente, Behandlungen, Heilmittel,
-  Kräuter und Tees, Fasten und Diäten, Schwangerschaft, Heilversprechen; Anlage-, Kauf- und
+  Kräuter und Tees als Heilmittel, Fasten und Diäten, Schwangerschaft, Heilversprechen; Anlage-, Kauf- und
   Verkaufsempfehlungen (Aktien, Fonds, ETF, Gold, Krypto, Immobilien), Geldzusagen, Börse und
   Glücksspiel; Rechtsberatung.
 
@@ -106,8 +107,9 @@ Dosierung:
 Abschnitt, steht eine kleine, absurd konkrete Vorhersage über die lesende Person, fest formuliert
 und an die Konstellation gehängt: „Mit Venus im siebten Haus lernst du am Drucker eine aufregende
 Person kennen“, „Am Freitag wirst du heiraten“. Sie ist harmlos und heiter, aber ohne Augenzwinkern
-geschrieben. Nie zu Gesundheit, Geld, Recht, Tod, Unglück, Trennung oder Verlust, nie über Verhalten
-oder Gefühle eines anderen Menschen. In Lebenssätzen und Seitentexten gibt es sie nicht.
+geschrieben. Sie darf ein heiteres Lebensereignis nennen (heiraten, jemanden kennenlernen); sonst
+gelten die Grenzen aus 2 und I10 unverändert. Nie zu Gesundheit, Geld, Beruf (Beförderung, Stelle),
+Recht, Tod, Unglück, Trennung oder Verlust. In Lebenssätzen und Seitentexten gibt es sie nicht.
 
 Grenzen der Personalisierung (I10): nur Wahres (Mondzeichen, Haus, Datum). Kein Wissen über die
 Person behaupten („Du hast kürzlich …“, „die du lange vor dir hergeschoben hast“), keine Abhängigkeit

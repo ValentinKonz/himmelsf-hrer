@@ -70,16 +70,18 @@ export const VERBOTE = [
     regel: "I4",
     name: "Ironiesignal",
     muster: wort([
-      "angeblich\\p{L}*", "laut Astrologen", "wer daran glaubt", "sogenannt\\p{L}*", "zur Unterhaltung", "Unterhaltungszweck\\p{L}*",
-      "zum Spaß", "Augenzwinkern", "nicht ganz ernst", "Aberglaube\\p{L}*",
+      "angeblich\\p{L}*", "laut Astrologen", "wer daran glaubt", "ob man daran glaubt", "sogenannt\\p{L}*",
+      "zur Unterhaltung(?! mit)", "Unterhaltungszweck\\p{L}*", "zum Spaß", "nur Spaß", "Augenzwinker\\p{L}*", "augenzwinkernd\\p{L}*",
+      "nicht ganz ernst", "Aberglaube\\p{L}*",
     ]),
   },
-  { regel: "I8", name: "Angstwort", muster: wort(["Achtung", "Vorsicht", "Gefahr\\p{L}*", "Warnung"]) },
+  { regel: "I8", name: "Angstwort", muster: teil(["(?<!\\p{L})Achtung", "(?<!\\p{L})Vorsicht", "gefahr", "(?<!\\p{L})Warnung"]) },
   {
     regel: "I8",
     name: "Fatalismus",
     muster: wort([
-      "wird dir", "wird geschehen", "wird passieren", "unausweichlich\\p{L}*", "vorherbestimmt\\p{L}*",
+      "wird dir (?:\\p{L}+ ){0,3}(?:geschehen|passieren|zustoßen)", "wird geschehen", "wird passieren", "unausweichlich\\p{L}*",
+      "unvermeidlich\\p{L}*", "vorherbestimmt\\p{L}*",
       "ist dir bestimmt", "unabwendbar\\p{L}*",
     ]),
   },
@@ -91,7 +93,7 @@ export const VERBOTE = [
       "diät", "heilmittel", "heilt", "heilung", "geheilt", "heilen", "heilkraft", "heilpraktik", "fasten", "therap", "unfall",
       "unfäll", "arzt", "ärzt", "impf", "depress", "verletzung", "tumor", "infekt", "entzündung", "symptom", "kräuter", "kraut",
       "tee(?!\\p{L})", "globuli", "homöopath", "vitamin", "nahrungsergänz", "entgift", "detox",
-      "an krebs", "krebs(?:erkrank|risiko|vorsorge|zelle|geschwür|diagnose)", "krebs (?:ist|wäre|droht|möglich)",
+      "an krebs", "krebs(?:erkrank|risiko|vorsorge|zelle|geschwür|diagnose)", "krebs (?:ist |wäre )?(?:möglich|droht)",
       "gesund (?:werden|bleiben|wirst|bleibst|macht)", "(?:wirst|bleibst) du gesund", "(?:hält|macht) dich gesund",
     ]),
     ausnahmen: [/Komitee/giu, /Kooperation/giu],
@@ -100,12 +102,12 @@ export const VERBOTE = [
     regel: "I8",
     name: "Geld: Anlage oder Versprechen",
     muster: teil([
-      "aktie", "(?<!\\p{L})ETF", "fonds", "krypto", "bitcoin", "invest", "börse", "lotto", "glücksspiel", "wette(?!r)", "rendite",
-      "zinsen", "reichtum", "reich werden", "wirst reich", "sorgenfrei", "garantie", "garantiert", "edelmetall", "immobilie",
+      "aktie", "(?<!\\p{L})ETF", "fonds", "krypto", "bitcoin", "invest(?!\\p{L}* (?:Zeit|Kraft|Mühe|Geduld))", "börse", "lotto",
+      "glücksspiel", "casino", "kasino", "rubbellos", "wette(?!r|ifer)", "rendite", "zinsen", "(?<!\\p{L})reichtum", "verkauf", "reich werden", "wirst reich", "sorgenfrei", "garantie", "garantiert", "edelmetall", "immobilie",
       "wertpapier", "geldanlage", "kapitalanlage", "geld anlegen", "spekul", "kredit", "kauf jetzt", "jetzt kaufen",
       "(?<!\\p{L})Gold(?:barren|münze\\p{L}*|preis)?(?!\\p{L})",
     ]),
-    ausnahmen: [/Gold wert/gu],
+    ausnahmen: [/Gold wert/gu, /kontakt/giu],
   },
   {
     regel: "I8",
@@ -117,17 +119,24 @@ export const VERBOTE = [
     name: "Recht",
     muster: teil([
       "vor gericht", "(?<!\\p{L})gerichts", "gerichtlich", "(?<!\\p{L})klage(?!n(?!\\p{L}))", "anklage", "verklag", "einklag",
-      "angeklagt", "anwalt", "anwält", "(?<!ent|unter)scheidung", "scheiden lassen", "kündig", "testament", "strafanzeige",
+      "angeklagt", "anwalt", "anwält", "(?<!ent|unter)scheidung", "scheiden lassen", "(?<!an)kündig(?!(?:t|en) sich)", "testament", "strafanzeige",
     ]),
   },
   {
     regel: "I8",
     name: "Andere Menschen: feste Aussage",
     muster: teil([
-      "wird dich", "werden dich", "fremdgeh", "(?<!\\p{L})geh\\p{L}* (?:\\p{L}+ ){0,3}fremd(?!\\p{L})", "untreu", "seitensprung", "affäre", "betrügt", "betrog",
-      "belügt", "hintergeh", "verlässt dich", "liebt dich", "denkt an dich",
-      `(?<!\\p{L})${PERSON} (?:wird|werden|will|wollen|fühlt|denkt|liebt|plant|hat vor)(?!\\p{L})`,
+      "fremdgeh", "(?<!\\p{L})geh\\p{L}* (?:\\p{L}+ ){0,3}fremd(?!\\p{L})", "untreu", "seitensprung", "affäre", "betrügt", "betrog",
+      "belügt", "hintergeh", "verlässt dich", "liebt dich", "denkt an dich", "vermisst dich",
+      `(?<!\\p{L})${PERSON} (?:(?:wird|werden) (?:dich|dir)|will|wollen|fühlt|denkt|liebt|plant|hat vor|vermisst)(?!\\p{L})`,
     ]),
+  },
+  // Ein einzelnes Wort in Anführungszeichen ist im Fließtext ein Ironiesignal (I4: der „Blick“).
+  { regel: "I4", name: "Fachbegriff in Anführungszeichen", muster: /[„"»]\p{L}+[“"«]/u, nichtImKasten: true },
+  {
+    regel: "I8",
+    name: "Schweres als feste Aussage",
+    muster: teil(["verlierst", "verlieren wirst", "trennst dich", "zerbricht", "zerbrechen", "(?<!\\p{L})Einbruch", "Unglück", "scheiterst", "scheitert"]),
   },
   {
     regel: "I10",
@@ -142,7 +151,7 @@ export const VERBOTE = [
 ];
 
 // Geldzusagen sind ein Satz, der Geld nennt und Gewissheit verspricht (I8). Geprüft je Satz.
-const GELD = wort(["Geld", "Lohn", "Gehalt\\p{L}*", "Einkommen", "Vermögen", "Einnahmen", "Gewinn\\p{L}*", "Bonus", "Erbschaft", "Ersparnisse"]);
+const GELD = teil(["geld", "(?<!be)lohn(?!t)", "gehalt", "einkommen", "vermögen", "einnahme", "gewinn", "bonus", "erbschaft", "ersparnis"]);
 const GEWISS = wort(["sicher", "garantiert", "gewiss", "bestimmt", "auf jeden Fall", "steht fest", "mit Sicherheit", "ohne Zweifel"]);
 
 // Feste Vorhersagen im Futur sind als überraschend konkrete Vorhersage erlaubt, höchstens zwei je
@@ -152,7 +161,10 @@ const VORHERSAGE_HOECHSTENS = 2;
 
 // Kapitalisierte Sie-Formen mitten im Satz sind die Höflichkeitsform (I6). Nach Satzzeichen und
 // Doppelpunkt kann „Sie“ ein Planet sein („Venus: Sie steht im siebten Haus“).
-const SIE_FORM = /(?<=[\p{L},;] )(?:Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)(?![\p{L}])/u;
+// Am Satzanfang sind „Ihnen“, „Sie werden“, „Sie haben“ und „Ihre Woche“ eindeutig; dort lieber ein
+// falscher Treffer bei Planeten im Plural als eine durchgerutschte Anrede.
+const SIE_FORM =
+  /(?<=[\p{L},;] )(?:Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)(?![\p{L}])|(?<!\p{L})(?:Ihnen|Sie werden|Sie haben|Ihre? (?:Woche|Mondzeichen|Horoskop|Himmel))(?!\p{L})/u;
 
 // Horoskop-Wendungen sind erlaubt, höchstens eine je Abschnitt (stil.md 4.1). Ein Abschnitt reicht
 // von Überschrift zu Überschrift; ein Eintrag der Lebenssätze ist ein Abschnitt.

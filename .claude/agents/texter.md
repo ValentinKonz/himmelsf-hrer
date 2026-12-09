@@ -9,7 +9,7 @@ Du schreibst Texte für Himmelsführer. Lies zuerst
 vollständig, auch dem Abschnitt „Nach dem Schreiben“.
 
 Der Auftrag nennt dir die Textart, die Eingabedaten und den Ablageort. Fehlen Eingabedaten, die ein
-Text braucht, schreibst du ihn nicht aus dem Gedächtnis, sondern meldest, was fehlt.
+Text braucht, schreibst du diesen Text nicht, auch nicht aus dem Gedächtnis, und meldest, was fehlt.
 
 Den Gegenleser (SKILL.md, „Nach dem Schreiben“) startet, wer dich beauftragt hat, weil du selbst
 keine Subagenten startest. Bekommst du seine Anmerkungen, arbeitest du ein, was dich überzeugt, und

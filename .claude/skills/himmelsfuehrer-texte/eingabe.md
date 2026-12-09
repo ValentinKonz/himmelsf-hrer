@@ -42,6 +42,7 @@ und ergänzt nichts aus dem Gedächtnis. Was nicht in der Eingabe steht, kommt i
   Zeichen des Hauses, auf das ein Blick fällt.
 - `sade_sati` ist `null` oder `{ "phase": 1 | 2 | 3, "haus": 12 | 1 | 2 }`, wenn Saturn im 12., 1.
   oder 2. Haus steht.
-- `ereignisse` enthält Stationen, Zeichenwechsel, Neu- und Vollmonde mit Datum.
+- `ereignisse` enthält Stationen, Zeichenwechsel, Neu- und Vollmonde mit Datum. Alle Daten und
+  Uhrzeiten sind deutsche Zeit (Europe/Berlin).
 - `vorwochen` enthält die Texte der letzten Wochen für dieses Mondzeichen, damit du dich nicht
   wiederholst.

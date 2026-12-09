@@ -52,4 +52,4 @@ sachliches Projekt eines anderen Kunden geschrieben hatte.
 - Was beide Prüfungen nicht finden (Barnum-Sätze ohne Anker, glatte Rhythmen, erfundene Deutungen),
   bleibt Sache der Selbstprüfung des Agenten und der Stichproben.
 - Vom Mondzeichen aus steht der Geburtsmond immer im 1. Haus; die Bibliothek hat deshalb 97 Einträge
-  je Kategorie. Ob Häuser bei bekannter Zeit und Ort vom Aszendenten zählen, ist offen (OP-13).
+  je Kategorie. Entschieden: Häuser zählen immer vom Mondzeichen, auch bei bekannter Zeit und Ort.
