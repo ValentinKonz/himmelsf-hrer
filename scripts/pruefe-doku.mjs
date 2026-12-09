@@ -38,23 +38,24 @@ const DURCHSETZUNG = "docs/durchsetzung.md";
 const BACKLOG = "docs/offene-punkte.md";
 const WISSEN_INDEX = "docs/wissen/README.md";
 
-const REGEL_ID_DEFINITION = /\*\*([A-Z]\d+)\*\*/g;
+const REGEL_ID_DEFINITION = /(\*\*|__)([A-Z]\d+)[:.]?\1/g;
 const AUSNAHME = /doku-ausnahme:\s*(.*)$/;
 const AUSNAHME_MINDESTLAENGE = 20;
 const AUSNAHME_MINDESTWOERTER = 3;
 
 const MONATE = "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
+const MONATE_KURZ = "Jan|Feb|Mär|Apr|Jun|Jul|Aug|Sept?|Okt|Nov|Dez";
 
 // Ein Datum oder ein Änderungsvermerk in einer Pflichtdatei veraltet still und kostet bei jedem
 // Laden Kontext (A6). Versionsnummern wie 20.1.0 dürfen nicht anschlagen, daher die Lookarounds.
 const CHRONIKMUSTER = [
-  { name: "Datum", muster: /(?<![\d.])(?<!(?:Abschnitt|Kapitel|§|Nr\.)\s?)\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})?(?!\d)/ },
-  { name: "Monat mit Jahr", muster: new RegExp(`\\b(?:${MONATE})\\s+\\d{4}\\b`) },
-  { name: "Tag mit Monat", muster: new RegExp(`\\b\\d{1,2}\\.\\s*(?:${MONATE})\\b`) },
+  // Tag und Monat ohne Jahr sind keine Chronik: Tierkreis-Zeiträume wie 21.3. bis 20.4. sind Fachinhalt.
+  { name: "Datum", muster: /(?<![\d.])(?<!(?:Abschnitt|Kapitel|§|Nr\.)\s?)\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})(?!\d)/ },
+  { name: "Monat mit Jahr", muster: new RegExp(`\\b(?:${MONATE}|(?:${MONATE_KURZ})\\.?)\\s+\\d{4}\\b`) },
   { name: "Monat/Jahr", muster: /(?<![\d/])\d{1,2}\/\d{4}(?!\d)/ },
   { name: "ISO-Datum", muster: /(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)/ },
   { name: "Nachtrag", muster: /\bNachtrag\b/i },
-  { name: "Stand", muster: /\bStand\b/ },
+  { name: "Stand", muster: new RegExp(`^\\W*Stand\\b|\\bStand\\s*:|\\bStand\\s+(?:vom|von|am|\\d|${MONATE})`) },
   { name: "Änderungsvermerk", muster: /\bzuletzt (?:geändert|aktualisiert|überarbeitet)\b/i },
   { name: "Zeilenbilanz", muster: /\b\d+ Zeilen\b|[+]\d+\s*\/\s*[-−]\d+/ },
 ];
@@ -200,7 +201,7 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   for (const [pfad, text] of dateien) {
     if (!istPflichtdokument(pfad)) continue;
     for (const { nr, zeile } of zeilenOhneCode(text)) {
-      const ausnahme = zeile.match(AUSNAHME);
+      const ausnahme = ohneInlineCode(zeile).match(AUSNAHME);
       if (ausnahme) {
         const begruendung = ausnahme[1].trim();
         const woerter = begruendung.split(/\s+/).filter((w) => /\p{L}{2,}/u.test(w));
@@ -238,7 +239,7 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   for (const [pfad, text] of dateien) {
     if (istArchiv(pfad)) continue;
     for (const { nr, zeile } of zeilenOhneCode(text)) {
-      for (const [, id] of ohneInlineCode(zeile).matchAll(REGEL_ID_DEFINITION)) {
+      for (const [, , id] of ohneInlineCode(zeile).matchAll(REGEL_ID_DEFINITION)) {
         if (!darfRegelnDefinieren(pfad)) {
           befund("Regel-ID", `${pfad}:${nr}`, `${id} fett gesetzt; Regeln stehen nur in AGENTS.md und docs/regeln/, Verweise ohne Fettdruck`);
           continue;
@@ -286,7 +287,7 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   for (const [pfad, text] of dateien) {
     if (!istWissen(pfad)) continue;
     for (const { nr, zeile } of zeilenOhneCode(text)) {
-      if (/\*\*[A-Z]\d+\*\*/.test(ohneInlineCode(zeile))) befund("Wissen", `${pfad}:${nr}`, "Regel-ID in der Wissensbasis");
+      if (new RegExp(REGEL_ID_DEFINITION.source).test(ohneInlineCode(zeile))) befund("Wissen", `${pfad}:${nr}`, "Regel-ID in der Wissensbasis");
       if (regeldateiMuster.test(zeile)) befund("Wissen", `${pfad}:${nr}`, "Verweis auf Regeldateien in der Wissensbasis");
     }
   }

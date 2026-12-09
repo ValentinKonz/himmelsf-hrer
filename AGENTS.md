@@ -45,7 +45,8 @@ berührt. Verlinkte Dokumente nicht vorsorglich laden, `docs/archiv/` nie ohne k
   Wer eine Regel streicht, verschiebt ihre Zeile nach „Gestrichen" und verlinkt ein ADR, das sie
   mit „gestrichen" und Grund nennt.
 - **R3** Budgets: diese Datei 6 KB, `CLAUDE.md` 1 KB, Landkarte 3 KB, Regelblatt 5 KB, Lesepfad
-  (`CLAUDE.md`, diese Datei, Landkarte und ein Regelblatt) 12 KB. Ist ein Budget voll, ersetzt eine neue Regel eine alte.
+  (`CLAUDE.md`, diese Datei, Landkarte und ein Regelblatt) 12 KB; dazu Durchsetzung 6 KB,
+  Wissensindex 3 KB, ADR 4 KB, Backlog 20 KB. Ist ein Budget voll, ersetzt eine neue Regel eine alte.
   Budgets und Prüfskripte ändert nur ein PR, den Valentin freigibt.
 - **R4** `docs/wissen/` ist Fachquelle, kein Regelort. Agenten schreiben dort nur in Valentins
   Auftrag.

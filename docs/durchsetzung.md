@@ -14,7 +14,7 @@ heißt: Der Prüfer-Agent (B1) und Valentin achten darauf, kein Skript. `pruefe-
 | A3 | — | nur Review | Abkürzungen ohne Backlog-Eintrag |
 | A4 | — | nur Review | Fix ohne Test |
 | A5 | `pruefe-doku`: Landkarte vollständig, relative Links gültig | CI | inhaltlich falsche Aussagen |
-| A6 | `pruefe-doku`: Datum, Monat mit Jahr, „Stand", „Nachtrag", Änderungsvermerk, Zeilenbilanz in den Pflichtdateien aus A6; Ausweg `doku-ausnahme:` mit Begründung ab drei Wörtern | CI | Chronik in freier Formulierung, in Code-Kommentaren und ADRs |
+| A6 | `pruefe-doku`: Datums- und Änderungsvermerke (Muster in `CHRONIKMUSTER`) in den Pflichtdateien aus A6; Ausweg-Marker mit Begründung ab drei Wörtern | CI | Chronik in freier Formulierung, in Codeblöcken, Code-Kommentaren und ADRs |
 | A7 | `.gitignore` für `.env` | Datei | Schlüssel in Code oder anderen Dateien |
 | A8 | — | nur Review | geänderte Adressen ohne Weiterleitung |
 | R1 | — | nur Review | Regeln ohne echten Anlass |

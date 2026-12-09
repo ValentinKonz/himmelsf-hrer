@@ -9,7 +9,8 @@ Lint, Testrahmen) kommen nach der Architekturentscheidung hinzu.
   Verschlucken, kein stiller Rückfall auf einen Standardwert.
 - **C3** Eine neue Abhängigkeit braucht im PR-Text drei Angaben: wozu, Lizenz, Pflegezustand.
   Abhängigkeiten mit Copyleft-Lizenz (etwa AGPL) nur nach Valentins Entscheidung.
-- **C4** Konfiguration und Geheimnisse kommen aus Umgebungsvariablen. Eine `.env` wird nie
+- **C4** Konfiguration und Geheimnisse kommen aus Umgebungsvariablen, Geheimnisse nie aus
+  solchen, die in den Browser-Code eingebaut werden (A7). Eine `.env` wird nie
   committet, nur eine `.env.example` ohne echte Werte.
 - **C5** Die Leseseite startet auch ohne Browser-Speicher und ohne neueste Browser-Funktionen.
   `localStorage` und `sessionStorage` nur in `try/catch` mit Rückfall im Arbeitsspeicher.

@@ -265,7 +265,9 @@ test("Codezaun: offener Zaun versteckt nichts", () => {
 });
 
 for (const [name, zeile] of [
-  ["ausgeschriebenes Datum", "Seit 3. November gilt das."],
+  ["ausgeschriebenes Datum", "Seit 3. November 2026 gilt das."],
+  ["abgekürzter Monat", "Gilt ab Dez. 2026."],
+  ["Stand mit Datum", "Stand vom 3.11.2026."],
   ["Monat mit Jahr", "Gilt ab Dezember 2026."],
   ["Monat/Jahr", "Eingeführt 12/2026."],
   ["Stand ohne Doppelpunkt", "Aktueller Stand Dezember: neu."],
@@ -312,4 +314,32 @@ test("Wissen: Verweis auf ein Regelblatt nur über seinen Namen", () => {
   const dateien = intakt();
   dateien.set("docs/wissen/widder.md", "# Widder\n\nWiddertexte positiv schreiben, siehe ton.\n");
   assert.ok(pruefungen(lauf(dateien)).includes("Wissen"));
+});
+
+for (const zeile of [
+  "Barrierefreiheit nach WCAG 2.1.",
+  "Einwilligung nach TCF 2.2.",
+  "Schutz nach dem Stand der Technik.",
+  "Der Widder beginnt am 21. März.",
+  "Widder: 21.3. bis 20.4.",
+]) {
+  test(`Chronik: kein Fehlalarm bei „${zeile}"`, () => {
+    const dateien = intakt();
+    dateien.set("docs/regeln/ton.md", dateien.get("docs/regeln/ton.md") + `\n${zeile}\n`);
+    assert.deepEqual(lauf(dateien).befunde, []);
+  });
+}
+
+test("Chronik: Ausweg-Marker in Backticks gilt nicht", () => {
+  const dateien = intakt();
+  dateien.set("docs/regeln/ton.md", dateien.get("docs/regeln/ton.md") + "\nStand: 3.11.2026, Ausweg `doku-ausnahme:` steht in der Tabelle hier\n");
+  assert.ok(pruefungen(lauf(dateien)).includes("Chronik"));
+});
+
+test("Regel-ID: andere Fettschreibweisen gelten auch", () => {
+  for (const zeile of ["- **A9:** Neue Regel.", "- __A9__ Neue Regel."]) {
+    const dateien = intakt();
+    dateien.set("AGENTS.md", dateien.get("AGENTS.md") + `${zeile}\n`);
+    assert.ok(pruefungen(lauf(dateien)).includes("Regel-ID"), zeile);
+  }
 });
