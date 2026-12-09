@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Prüft die Dokumentation gegen die Regeln A5, A6, R2, R3 und R4 aus AGENTS.md.
 //
+// Der Lesepfad (CLAUDE.md, AGENTS.md, Landkarte, ein Regelblatt) liegt mit 12 KB bewusst unter
+// der Summe der Einzelbudgets: Sonst könnte er nie anschlagen (ADR-001).
+//
 // Die Prüflogik ist eine reine Funktion über einer Dateiliste, damit jede Prüfung in
 // pruefe-doku.test.mjs eine Gegenprobe an einem absichtlich kaputten Beispiel hat. Eine Prüfung,
 // die am kaputten Beispiel nicht rot wird, prüft nichts.
@@ -17,6 +20,9 @@ import { fileURLToPath } from "node:url";
 
 export const BUDGET = {
   agents: 6000,
+  claude: 1000,
+  durchsetzung: 6000,
+  wissensindex: 3000,
   landkarte: 3000,
   regelblatt: 5000,
   lesepfad: 12000,
@@ -26,6 +32,7 @@ export const BUDGET = {
 };
 
 const AGENTS = "AGENTS.md";
+const CLAUDE = "CLAUDE.md";
 const LANDKARTE = "docs/README.md";
 const DURCHSETZUNG = "docs/durchsetzung.md";
 const BACKLOG = "docs/offene-punkte.md";
@@ -34,14 +41,20 @@ const WISSEN_INDEX = "docs/wissen/README.md";
 const REGEL_ID_DEFINITION = /\*\*([A-Z]\d+)\*\*/g;
 const AUSNAHME = /doku-ausnahme:\s*(.*)$/;
 const AUSNAHME_MINDESTLAENGE = 20;
+const AUSNAHME_MINDESTWOERTER = 3;
+
+const MONATE = "Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
 
 // Ein Datum oder ein Änderungsvermerk in einer Pflichtdatei veraltet still und kostet bei jedem
 // Laden Kontext (A6). Versionsnummern wie 20.1.0 dürfen nicht anschlagen, daher die Lookarounds.
 const CHRONIKMUSTER = [
-  { name: "Datum", muster: /(?<![\d.])\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})?(?!\d)/ },
+  { name: "Datum", muster: /(?<![\d.])(?<!(?:Abschnitt|Kapitel|§|Nr\.)\s?)\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})?(?!\d)/ },
+  { name: "Monat mit Jahr", muster: new RegExp(`\\b(?:${MONATE})\\s+\\d{4}\\b`) },
+  { name: "Tag mit Monat", muster: new RegExp(`\\b\\d{1,2}\\.\\s*(?:${MONATE})\\b`) },
+  { name: "Monat/Jahr", muster: /(?<![\d/])\d{1,2}\/\d{4}(?!\d)/ },
   { name: "ISO-Datum", muster: /(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)/ },
   { name: "Nachtrag", muster: /\bNachtrag\b/i },
-  { name: "Stand", muster: /\bStand:/i },
+  { name: "Stand", muster: /\bStand\b/ },
   { name: "Änderungsvermerk", muster: /\bzuletzt (?:geändert|aktualisiert|überarbeitet)\b/i },
   { name: "Zeilenbilanz", muster: /\b\d+ Zeilen\b|[+]\d+\s*\/\s*[-−]\d+/ },
 ];
@@ -51,7 +64,8 @@ const istAdr = (pfad) => /^docs\/adr\/[^/]+\.md$/.test(pfad);
 const istArchiv = (pfad) => pfad.startsWith("docs/archiv/");
 const istWissen = (pfad) => pfad.startsWith("docs/wissen/") && pfad !== WISSEN_INDEX;
 const istPflichtdokument = (pfad) =>
-  [AGENTS, "CLAUDE.md", LANDKARTE, DURCHSETZUNG, WISSEN_INDEX].includes(pfad) || istRegelblatt(pfad);
+  [AGENTS, CLAUDE, LANDKARTE, DURCHSETZUNG, WISSEN_INDEX].includes(pfad) || istRegelblatt(pfad);
+const darfRegelnDefinieren = (pfad) => pfad === AGENTS || istRegelblatt(pfad);
 
 const bytes = (text) => Buffer.byteLength(text, "utf8");
 
@@ -69,6 +83,9 @@ function zeilenOhneCode(text) {
   return ergebnis;
 }
 
+/** Ein offener Codezaun würde den Rest der Datei vor jeder Prüfung verstecken. */
+const hatOffenenCodezaun = (text) => text.split("\n").filter((z) => /^\s*```/.test(z)).length % 2 === 1;
+
 // Eine Regel-ID in Backticks ist ein Beispiel oder Verweis, keine Definition.
 const ohneInlineCode = (zeile) => zeile.replace(/`[^`]*`/g, "");
 
@@ -76,13 +93,20 @@ function linkziele(text) {
   const ziele = [];
   for (const { nr, zeile } of zeilenOhneCode(text)) {
     for (const treffer of zeile.matchAll(/\]\(([^)\s]+)\)/g)) ziele.push({ nr, ziel: treffer[1] });
+    const referenz = zeile.match(/^\s*\[[^\]]+\]:\s*(\S+)/);
+    if (referenz) ziele.push({ nr, ziel: referenz[1].replace(/^<|>$/g, "") });
   }
   return ziele;
 }
 
 function loeseAuf(vonDatei, ziel) {
-  const ohneAnker = ziel.split("#")[0];
+  let ohneAnker = ziel.split("#")[0];
   if (!ohneAnker) return null;
+  try {
+    ohneAnker = decodeURIComponent(ohneAnker);
+  } catch {
+    return ohneAnker;
+  }
   return normalize(join(dirname(vonDatei), ohneAnker)).replace(/\\/g, "/").replace(/\/$/, "");
 }
 
@@ -133,13 +157,16 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   };
   grenze(AGENTS, BUDGET.agents);
   grenze(LANDKARTE, BUDGET.landkarte);
+  grenze(CLAUDE, BUDGET.claude);
+  grenze(DURCHSETZUNG, BUDGET.durchsetzung);
+  grenze(WISSEN_INDEX, BUDGET.wissensindex);
   if (dateien.has(BACKLOG)) grenze(BACKLOG, BUDGET.backlog);
   const regelblaetter = [...dateien.keys()].filter(istRegelblatt);
   for (const pfad of regelblaetter) {
     grenze(pfad, BUDGET.regelblatt);
-    const lesepfad = groesse(AGENTS) + groesse(LANDKARTE) + groesse(pfad);
+    const lesepfad = groesse(CLAUDE) + groesse(AGENTS) + groesse(LANDKARTE) + groesse(pfad);
     if (lesepfad > BUDGET.lesepfad) {
-      befund("Budget", pfad, `Lesepfad mit AGENTS.md und Landkarte ${lesepfad} B, erlaubt ${BUDGET.lesepfad} B`);
+      befund("Budget", pfad, `Lesepfad mit CLAUDE.md, AGENTS.md und Landkarte ${lesepfad} B, erlaubt ${BUDGET.lesepfad} B`);
     }
   }
   for (const pfad of [...dateien.keys()].filter(istAdr)) grenze(pfad, BUDGET.adr);
@@ -161,6 +188,7 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   // A5: relative Links zeigen auf Vorhandenes.
   for (const [pfad, text] of dateien) {
     if (istArchiv(pfad)) continue;
+    if (hatOffenenCodezaun(text)) befund("Codezaun", pfad, "ungerade Zahl von ```-Zeilen; der Rest der Datei bliebe ungeprüft");
     for (const { nr, ziel } of linkziele(text)) {
       if (istExtern(ziel)) continue;
       const aufgeloest = loeseAuf(pfad, ziel);
@@ -174,8 +202,10 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
     for (const { nr, zeile } of zeilenOhneCode(text)) {
       const ausnahme = zeile.match(AUSNAHME);
       if (ausnahme) {
-        if (ausnahme[1].trim().length < AUSNAHME_MINDESTLAENGE) {
-          befund("Chronik", `${pfad}:${nr}`, `doku-ausnahme braucht mindestens ${AUSNAHME_MINDESTLAENGE} Zeichen Begründung`);
+        const begruendung = ausnahme[1].trim();
+        const woerter = begruendung.split(/\s+/).filter((w) => /\p{L}{2,}/u.test(w));
+        if (begruendung.length < AUSNAHME_MINDESTLAENGE || woerter.length < AUSNAHME_MINDESTWOERTER) {
+          befund("Chronik", `${pfad}:${nr}`, `doku-ausnahme braucht eine Begründung mit mindestens ${AUSNAHME_MINDESTWOERTER} Wörtern und ${AUSNAHME_MINDESTLAENGE} Zeichen`);
         }
         continue;
       }
@@ -188,8 +218,13 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   // Backlog: jede Zeile kurz, kein Stand-Kopf, IDs eindeutig.
   if (dateien.has(BACKLOG)) {
     const gesehen = new Set();
+    let tabelleBegonnen = false;
     dateien.get(BACKLOG).split("\n").forEach((zeile, i) => {
       const ort = `${BACKLOG}:${i + 1}`;
+      if (/^\|/.test(zeile)) tabelleBegonnen = true;
+      else if (tabelleBegonnen && zeile.trim() && !/^#/.test(zeile)) {
+        befund("Backlog", ort, "nach der ersten Tabelle nur Tabellenzeilen und Überschriften");
+      }
       if ([...zeile].length > BUDGET.backlogZeile) befund("Backlog", ort, `Zeile ${[...zeile].length} Zeichen, erlaubt ${BUDGET.backlogZeile}`);
       if (/^\W*Stand\b/i.test(zeile)) befund("Backlog", ort, "keine Stand-Zeile; der Verlauf steht in Git");
       const id = zeile.match(/^\|\s*(OP-\d+)\s*\|/)?.[1];
@@ -201,9 +236,13 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   // R2: Regel-IDs beidseitig gegen durchsetzung.md.
   const definiert = new Map();
   for (const [pfad, text] of dateien) {
-    if (pfad !== AGENTS && !istRegelblatt(pfad)) continue;
-    for (const { zeile } of zeilenOhneCode(text)) {
+    if (istArchiv(pfad)) continue;
+    for (const { nr, zeile } of zeilenOhneCode(text)) {
       for (const [, id] of ohneInlineCode(zeile).matchAll(REGEL_ID_DEFINITION)) {
+        if (!darfRegelnDefinieren(pfad)) {
+          befund("Regel-ID", `${pfad}:${nr}`, `${id} fett gesetzt; Regeln stehen nur in AGENTS.md und docs/regeln/, Verweise ohne Fettdruck`);
+          continue;
+        }
         if (definiert.has(id)) befund("Regel-ID", pfad, `${id} schon in ${definiert.get(id)} definiert`);
         else definiert.set(id, pfad);
       }
@@ -221,7 +260,13 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
   }
   for (const zeile of durchsetzung.gestrichenText.split("\n")) {
     const id = zeile.match(/^\|\s*([A-Z]\d+)\s*\|/)?.[1];
-    if (id && !/\]\((?:\.\/)?adr\/[^)]+\)/.test(zeile)) befund("Regel-ID", DURCHSETZUNG, `gestrichene ${id} nennt kein ADR`);
+    if (!id) continue;
+    const adr = zeile.match(/\]\(((?:\.\/)?adr\/[^)#]+)/)?.[1];
+    const adrText = adr ? dateien.get(loeseAuf(DURCHSETZUNG, adr)) : undefined;
+    const nenntId = new RegExp(`gestrichen\\b[^\\n]*\\b${id}\\b|\\b${id}\\b[^\\n]*gestrichen`, "i");
+    if (!adrText || !nenntId.test(adrText)) {
+      befund("Regel-ID", DURCHSETZUNG, `gestrichene ${id} braucht ein verlinktes ADR, das sie in einer Zeile mit „gestrichen" nennt`);
+    }
   }
   if (basisDurchsetzung === null || basisDurchsetzung === undefined) {
     nichtGelaufen.push("Abgleich der Regel-IDs mit dem Zielzweig: kein Zielzweig bestimmbar");
@@ -234,12 +279,15 @@ export function pruefe(dateien, vorhanden, { basisDurchsetzung } = {}) {
     }
   }
 
-  // R4: die Wissensbasis ist kein Regelort.
+  // R4: die Wissensbasis ist kein Regelort. Die Namen der Regelblätter kommen aus dem Bestand,
+  // damit auch ein Verweis ohne Ordnerpfad auffällt.
+  const namen = regelblaetter.map((p) => p.split("/").pop().replace(/\.md$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const regeldateiMuster = new RegExp(["AGENTS\\.md", "CLAUDE\\.md", "durchsetzung\\.md", "regeln\\/", ...namen.map((n) => `\\b${n}\\b`)].join("|"), "i");
   for (const [pfad, text] of dateien) {
     if (!istWissen(pfad)) continue;
     for (const { nr, zeile } of zeilenOhneCode(text)) {
       if (/\*\*[A-Z]\d+\*\*/.test(ohneInlineCode(zeile))) befund("Wissen", `${pfad}:${nr}`, "Regel-ID in der Wissensbasis");
-      if (/AGENTS\.md|regeln\//.test(zeile)) befund("Wissen", `${pfad}:${nr}`, "Verweis auf Regeldateien in der Wissensbasis");
+      if (regeldateiMuster.test(zeile)) befund("Wissen", `${pfad}:${nr}`, "Verweis auf Regeldateien in der Wissensbasis");
     }
   }
 

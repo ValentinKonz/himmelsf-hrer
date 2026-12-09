@@ -12,5 +12,6 @@ höchstens 400 Zeichen: ein Satz, was offen ist, und ein Verweis.
 | OP-5 | KI-Anbindung: Regelblatt `ki-anbindung.md` vor dem ersten Aufruf; Empfehlung vorab erzeugen statt live. | Architektur |
 | OP-6 | Werbung: Regelblatt `werbung-datenschutz.md` mit Einwilligung (TDDDG § 25, TCF) vor dem ersten Werbe-Tag. | vor Werbung |
 | OP-7 | Impressum und Datenschutzerklärung ab dem ersten öffentlichen Stand, auch für Vorschauen. | vor Veröffentlichung |
-| OP-8 | Branch-Schutz für `main` (grüne CI, Review durch Valentin); bei privatem Repo GitHub Pro nötig. | jetzt |
-| OP-9 | Kennzeichnung KI-erzeugter Texte (KI-Verordnung Art. 50) mit der Haltung H1 abstimmen. | Architektur |
+| OP-8 | Branch-Schutz für `main` mit Pflicht-CI. Freigabe durch Valentin wirkt erst, wenn Agenten eine eigene GitHub-Identität haben; bei privatem Repo GitHub Pro nötig. | jetzt |
+| OP-9 | Kennzeichnung KI-erzeugter Texte (KI-Verordnung Art. 50) mit H1 und I4 abstimmen. | Architektur |
+| OP-10 | Prüfen, ob Lovable `AGENTS.md` liest; sonst Haltung und Inhaltsregeln ins Lovable-Projektwissen spiegeln. | Architektur |

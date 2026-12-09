@@ -16,7 +16,7 @@ Prüfe:
 2. Verstößt sie gegen eine Regel? Nenne die Regel-ID.
 3. Haltung H1 und Inhaltsregeln I1 bis I4: Ironiesignale, erfundene Fakten, Handlungsanweisungen.
 4. Sicherheit und Datenschutz: Geheimnisse, personenbezogene Daten, neue Abhängigkeiten (A7, C3, C6).
-5. Tests: Würden sie am kaputten Code scheitern (A4, C8)?
+5. Tests: Würden sie am kaputten Code scheitern (A4, C8)? Du begründest das lesend am Testcode.
 6. Neue Regeln: Gibt es einen echten Anlass (R1), eine ID mit Zeile in `durchsetzung.md` (R2)?
    Wäre eine „nur Review"-Regel mechanisch prüfbar?
 7. Doku: Stimmt sie noch mit dem Code überein (A5)?

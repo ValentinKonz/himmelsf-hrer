@@ -29,7 +29,9 @@ berührt. Verlinkte Dokumente nicht vorsorglich laden, `docs/archiv/` nie ohne k
 - **A5** Doku im selben PR nachziehen. Eine nachweislich falsche Angabe wird sofort korrigiert,
   nicht gemeldet. Offenes steht nur in [`docs/offene-punkte.md`](docs/offene-punkte.md).
 - **A6** Kommentare und Regeln erklären, Commits erzählen. Kein Datum, kein Änderungsvermerk,
-  keine Chronik in Regeln, Doku-Pflichtdateien oder Kommentaren; das gehört in Commit oder PR.
+  keine Chronik in Regeln, Kommentaren und den Pflichtdateien (`CLAUDE.md`, diese Datei,
+  `docs/README.md`, `docs/durchsetzung.md`, `docs/wissen/README.md`, `docs/regeln/`); das gehört
+  in Commit oder PR.
 - **A7** Keine Geheimnisse (Schlüssel, Tokens) im Repo oder im Browser-Code.
 - **A8** Öffentliche Links bleiben gültig. Wer eine Adresse ändert, leitet die alte weiter.
 
@@ -39,9 +41,11 @@ berührt. Verlinkte Dokumente nicht vorsorglich laden, `docs/archiv/` nie ohne k
   Valentin. Der Anlass steht im PR-Text, eine längere Herleitung in einem ADR unter `docs/adr/`.
 - **R2** Jede Regel trägt eine ID (`**X1**`) und hat eine Zeile in
   [`docs/durchsetzung.md`](docs/durchsetzung.md): welches Gate sie hält oder ehrlich „nur Review".
-  Wer eine Regel streicht, verschiebt ihre Zeile dort nach „Gestrichen" und nennt das ADR.
-- **R3** Budgets: diese Datei 6 KB, Landkarte 3 KB, Regelblatt 5 KB, Lesepfad (diese Datei,
-  Landkarte und ein Regelblatt) 12 KB. Ist ein Budget voll, ersetzt eine neue Regel eine alte.
+  Regeln stehen nur hier und in `docs/regeln/`; Verweise auf eine Regel stehen ohne Fettdruck.
+  Wer eine Regel streicht, verschiebt ihre Zeile nach „Gestrichen" und verlinkt ein ADR, das sie
+  mit „gestrichen" und Grund nennt.
+- **R3** Budgets: diese Datei 6 KB, `CLAUDE.md` 1 KB, Landkarte 3 KB, Regelblatt 5 KB, Lesepfad
+  (`CLAUDE.md`, diese Datei, Landkarte und ein Regelblatt) 12 KB. Ist ein Budget voll, ersetzt eine neue Regel eine alte.
   Budgets und Prüfskripte ändert nur ein PR, den Valentin freigibt.
 - **R4** `docs/wissen/` ist Fachquelle, kein Regelort. Agenten schreiben dort nur in Valentins
   Auftrag.

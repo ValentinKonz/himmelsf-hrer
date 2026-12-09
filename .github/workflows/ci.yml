@@ -21,4 +21,6 @@ jobs:
       - name: Gegenproben
         run: node --test "scripts/**/*.test.mjs"
       - name: Doku-Prüfung
-        run: node scripts/pruefe-doku.mjs --basis "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}"
+        env:
+          BASIS: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: node scripts/pruefe-doku.mjs --basis "$BASIS"

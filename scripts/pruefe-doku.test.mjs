@@ -201,6 +201,7 @@ test("Regel-ID: still verschwunden gegenüber dem Zielzweig", () => {
 test("Regel-ID: ordentlich gestrichen mit ADR ist grün", () => {
   const dateien = intakt();
   dateien.set("docs/regeln/ton.md", "# Ton\n");
+  dateien.set("docs/adr/ADR-001-x.md", "# ADR-001\n\nGestrichen: I1, weil die Wissensbasis das selbst regelt.\n");
   dateien.set(
     "docs/durchsetzung.md",
     DURCHSETZUNG.replace("| I1 | — | nur Review | alles |\n", "") + "| I1 | [ADR-001](adr/ADR-001-x.md) |\n",
@@ -224,5 +225,91 @@ test("Wissen: Regel-ID in der Wissensbasis", () => {
 test("Wissen: Verweis auf Regeldateien in der Wissensbasis", () => {
   const dateien = intakt();
   dateien.set("docs/wissen/widder.md", "# Widder\n\nGilt zusätzlich zu AGENTS.md.\n");
+  assert.ok(pruefungen(lauf(dateien)).includes("Wissen"));
+});
+
+test("Regel-ID: gestrichen mit ADR-Link, aber das ADR nennt die ID nicht", () => {
+  const dateien = intakt();
+  dateien.set("docs/regeln/ton.md", "# Ton\n");
+  dateien.set(
+    "docs/durchsetzung.md",
+    DURCHSETZUNG.replace("| I1 | — | nur Review | alles |\n", "") + "| I1 | [ADR-001](adr/ADR-001-x.md) |\n",
+  );
+  assert.ok(pruefungen(lauf(dateien, { basis: DURCHSETZUNG })).includes("Regel-ID"));
+});
+
+test("Regel-ID: fett gesetzte ID außerhalb von AGENTS.md und Regelblättern", () => {
+  for (const pfad of ["docs/wissen/README.md", "docs/README.md", "docs/adr/ADR-001-x.md", "CLAUDE.md"]) {
+    const dateien = intakt();
+    dateien.set(pfad, (dateien.get(pfad) ?? "") + "\n- **Z1** Deutungen immer kurz.\n");
+    assert.ok(pruefungen(lauf(dateien)).includes("Regel-ID"), pfad);
+  }
+});
+
+test("Regel-ID: fetter Verweis auf eine bestehende Regel im Regelblatt", () => {
+  const dateien = intakt();
+  dateien.set("docs/regeln/ton.md", dateien.get("docs/regeln/ton.md") + "Siehe auch **A1**.\n");
+  assert.ok(pruefungen(lauf(dateien)).includes("Regel-ID"));
+});
+
+test("Budget: CLAUDE.md über der Grenze", () => {
+  const dateien = intakt();
+  dateien.set("CLAUDE.md", "x".repeat(BUDGET.claude + 1));
+  assert.ok(pruefungen(lauf(dateien)).includes("Budget"));
+});
+
+test("Codezaun: offener Zaun versteckt nichts", () => {
+  const dateien = intakt();
+  dateien.set("docs/regeln/ton.md", dateien.get("docs/regeln/ton.md") + "\n```\nStand: 09.12.2026\n");
+  assert.ok(pruefungen(lauf(dateien)).includes("Codezaun"));
+});
+
+for (const [name, zeile] of [
+  ["ausgeschriebenes Datum", "Seit 3. November gilt das."],
+  ["Monat mit Jahr", "Gilt ab Dezember 2026."],
+  ["Monat/Jahr", "Eingeführt 12/2026."],
+  ["Stand ohne Doppelpunkt", "Aktueller Stand Dezember: neu."],
+]) {
+  test(`Chronik: ${name}`, () => {
+    const dateien = intakt();
+    dateien.set("docs/regeln/ton.md", dateien.get("docs/regeln/ton.md") + `\n${zeile}\n`);
+    assert.ok(pruefungen(lauf(dateien)).includes("Chronik"), name);
+  });
+}
+
+test("Chronik: Abschnittsnummer ist kein Datum", () => {
+  const dateien = intakt();
+  dateien.set("docs/regeln/ton.md", dateien.get("docs/regeln/ton.md") + "\nSiehe Abschnitt 3.2. im ADR.\n");
+  assert.deepEqual(lauf(dateien).befunde, []);
+});
+
+test("Chronik: Ausweg mit Füllzeichen statt Begründung", () => {
+  const dateien = intakt();
+  dateien.set("docs/regeln/ton.md", dateien.get("docs/regeln/ton.md") + "\nStand: 09.12. doku-ausnahme: xxxxxxxxxxxxxxxxxxxxxxx\n");
+  assert.ok(pruefungen(lauf(dateien)).includes("Chronik"));
+});
+
+test("Link: tote Referenz-Schreibweise", () => {
+  const dateien = intakt();
+  dateien.set("AGENTS.md", dateien.get("AGENTS.md") + "\n[tot][x]\n\n[x]: docs/gibtsnicht.md\n");
+  assert.ok(pruefungen(lauf(dateien)).includes("Link"));
+});
+
+test("Link: kodierte Leerzeichen werden aufgelöst", () => {
+  const dateien = intakt();
+  dateien.set("docs/wissen/README.md", "# Wissen\n\n[Widder](widder.md) [Karte](mit%20leer.md)\n");
+  dateien.set("docs/wissen/mit leer.md", "# Karte\n");
+  assert.deepEqual(lauf(dateien).befunde, []);
+});
+
+test("Backlog: Erzähltext nach der Tabelle", () => {
+  const dateien = intakt();
+  dateien.set("docs/offene-punkte.md", dateien.get("docs/offene-punkte.md") + "\nAktueller Überblick: viel erledigt.\n");
+  assert.ok(pruefungen(lauf(dateien)).includes("Backlog"));
+});
+
+test("Wissen: Verweis auf ein Regelblatt nur über seinen Namen", () => {
+  const dateien = intakt();
+  dateien.set("docs/wissen/widder.md", "# Widder\n\nWiddertexte positiv schreiben, siehe ton.\n");
   assert.ok(pruefungen(lauf(dateien)).includes("Wissen"));
 });

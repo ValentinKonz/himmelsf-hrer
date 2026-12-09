@@ -22,9 +22,14 @@ Himmelsführer ist eine Leseseite mit wenig Logik, später womöglich mit KI-Tex
   Herleitung, Chronikverbot, ein Backlog mit Löschpflicht, Durchsetzungsmatrix, „nicht gelaufen"
   ist nie grün, Rollentrennung Bauen und Prüfen.
 - Herleitung steht nur in ADRs; es gibt keine Konzept- oder Befundordner.
-- Niedrige Budgets plus Budget je Lesepfad; Änderung nur mit Valentins Freigabe (CODEOWNERS).
+- Niedrige Budgets plus Budget je Lesepfad. Der Lesepfad liegt mit 12 KB unter den freigegebenen
+  16 KB, weil die Summe der Einzelbudgets (14 KB) 16 KB nie erreicht hätte und die Grenze damit
+  wirkungslos gewesen wäre.
+- Budgets ändert nur ein PR mit Valentins Freigabe. Mechanisch durchsetzbar ist das erst mit einer
+  eigenen GitHub-Identität für Agenten, weil sie heute mit seinem Konto arbeiten (OP-8).
 - Statt `regel-diff`: stabile Regel-IDs, die beidseitig gegen `durchsetzung.md` geprüft werden,
-  und ein Abgleich gegen den Zielzweig, damit keine ID still verschwindet.
+  ein Abgleich gegen den Zielzweig und ein ADR, das jede gestrichene ID nennt. Fett gesetzte IDs
+  außerhalb von `AGENTS.md` und `docs/regeln/` sind verboten, damit Regeln nicht ausweichen.
 - Ein Prüfskript ohne Abhängigkeiten, jede Prüfung mit Gegenprobe.
 - Nicht übernommen: Unterverzeichnis-Verträge, Kontext-Router-Skript, Vertrags-Hook, eigene
   Testautor-Rolle (bei Rechenlogik wieder erwägen), Datenbank- und Migrationsregeln.

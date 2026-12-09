@@ -14,17 +14,17 @@ heißt: Der Prüfer-Agent (B1) und Valentin achten darauf, kein Skript. `pruefe-
 | A3 | — | nur Review | Abkürzungen ohne Backlog-Eintrag |
 | A4 | — | nur Review | Fix ohne Test |
 | A5 | `pruefe-doku`: Landkarte vollständig, relative Links gültig | CI | inhaltlich falsche Aussagen |
-| A6 | `pruefe-doku`: Chronikmuster in Pflichtdokumenten, Ausweg `doku-ausnahme:` mit Begründung | CI | Chronik in Code-Kommentaren und ADRs |
+| A6 | `pruefe-doku`: Datum, Monat mit Jahr, „Stand", „Nachtrag", Änderungsvermerk, Zeilenbilanz in den Pflichtdateien aus A6; Ausweg `doku-ausnahme:` mit Begründung ab drei Wörtern | CI | Chronik in freier Formulierung, in Code-Kommentaren und ADRs |
 | A7 | `.gitignore` für `.env` | Datei | Schlüssel in Code oder anderen Dateien |
 | A8 | — | nur Review | geänderte Adressen ohne Weiterleitung |
 | R1 | — | nur Review | Regeln ohne echten Anlass |
-| R2 | `pruefe-doku`: Regel-IDs beidseitig gegen diese Datei, keine ID verschwindet gegenüber dem Zielzweig | CI | Regeln ohne ID |
-| R3 | `pruefe-doku`: Budgets je Datei und Lesepfad; `.github/CODEOWNERS` | CI; Freigabe erst mit Branch-Schutz (OP-8) | Anhebung im selben PR ohne Branch-Schutz |
-| R4 | `pruefe-doku`: keine Regel-IDs und keine Verweise auf Regeldateien unter `docs/wissen/` | CI | Regeln in freier Formulierung |
-| B1 | Subagent `reviewer` nur mit Lesewerkzeugen | Werkzeugliste | ob der Auftrag frei von Fazit ist |
+| R2 | `pruefe-doku`: Regel-IDs beidseitig gegen diese Datei; fette IDs nur in `AGENTS.md` und `docs/regeln/`; keine ID verschwindet gegenüber dem Zielzweig; Gestrichenes nennt ein ADR | CI | Regeln ohne ID; ein ADR mit vorgeschobenem Grund |
+| R3 | `pruefe-doku`: Budgets je Datei und Lesepfad; `.github/CODEOWNERS` markiert die Dateien | CI für Budgets; Freigabe nur Review | Anhebung im selben PR: Agenten arbeiten mit Valentins GitHub-Konto, kein GitHub-Schutz kann sie von ihm unterscheiden (OP-8) |
+| R4 | `pruefe-doku`: keine Regel-IDs und keine Verweise auf Regeldateien oder Regelblattnamen unter `docs/wissen/` | CI | Regeln in freier Formulierung; Nicht-Markdown-Dateien |
+| B1 | Subagent `reviewer` nur mit Lesewerkzeugen | Werkzeugliste | Start als allgemeiner Agent oder aus einer Sitzung außerhalb des Repos; ob der Auftrag frei von Fazit ist |
 | B2 | — | nur Review | eine vierte Runde |
 | P1 | CI-Workflow `pruefe`; Skript endet bei fehlender Grundlage mit „nicht gelaufen" | CI | ob die Ausgabe im PR-Text steht |
-| P2 | — | nur Review | Merge ohne Freigabe, solange kein Branch-Schutz besteht |
+| P2 | — | nur Review | Merge ohne Freigabe |
 | I1 | — | nur Review | erfundene Fakten |
 | I2 | — | nur Review | Deutungen gegen die Wissensbasis |
 | I3 | — | nur Review | Handlungsanweisungen |
