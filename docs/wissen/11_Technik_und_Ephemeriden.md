@@ -89,7 +89,7 @@ Wer ein Geburtsdatum eingibt, bekommt das Sonnenzeichen **berechnet**, nicht aus
 
 ## Aktueller Himmel als Beispiel (Stand Dezember 2026)
 
-Zur Orientierung, **nicht** als Datengrundlage für Horoskope. Alle Angaben sind Recherche-Ergebnisse und wurden für die markierten Punkte mit dem Referenzskript nachgerechnet.
+Zur Orientierung, **nicht** als Datengrundlage für Horoskope. Die Zeichen sind **tropisch** (westlich) gezählt; siderische Stände nach Lahiri stehen in Datei 14. Alle Angaben sind Recherche-Ergebnisse und wurden für die markierten Punkte mit dem Referenzskript nachgerechnet.
 
 ### Langsame Planeten
 - **Neptun** in Widder seit 26.1.2026 (bis 2039)
