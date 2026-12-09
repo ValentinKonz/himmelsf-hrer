@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MONDBAHN_RADIUS, mondbahnpunkt, szenenabstand, szenenort } from "./geometrie.ts";
+import { geozentrischeLaenge, MONDBAHN_RADIUS, mondbahnpunkt, szenenabstand, szenenort, zwischenlaenge } from "./geometrie.ts";
 
 const nahe = (ist: number, soll: number, toleranz = 1e-9) =>
   assert.ok(Math.abs(ist - soll) <= toleranz, `${ist} statt ${soll}`);
@@ -53,4 +53,34 @@ test("die Mondbahn schneidet die Ekliptik aufsteigend bei Rahu", () => {
   nahe(mondbahnpunkt(rahu, 180)[1], 0);
   // Größte Breite der Mondbahn: 5,145 Grad, ein Viertelumlauf nach dem Knoten.
   nahe(mondbahnpunkt(rahu, 90)[1], MONDBAHN_RADIUS * Math.sin((5.145 * Math.PI) / 180));
+});
+
+const ort = (laenge: number, abstand: number, breite = 0) => ({ laenge, breite, abstand });
+
+test("ein äußerer Planet in Opposition steht von der Erde aus der Sonne gegenüber", () => {
+  nahe(geozentrischeLaenge(ort(40, 5.2), ort(40, 1)), 40);
+});
+
+test("ein innerer Planet zwischen Erde und Sonne steht in Richtung der Sonne", () => {
+  nahe(geozentrischeLaenge(ort(40, 0.7), ort(40, 1)), 220);
+});
+
+test("ein Planet im gleichen Abstand, ein Viertel voraus, steht 135 Grad von der Erdlänge", () => {
+  nahe(geozentrischeLaenge(ort(90, 1), ort(0, 1)), 135);
+});
+
+test("die geozentrische Länge rechnet mit wahren Abständen, nicht mit gestauchten", () => {
+  // Erde bei 0 Grad, Jupiter bei 90 Grad in 5 AE: wahr atan(5/1) über der Gegenrichtung der Erde.
+  nahe(geozentrischeLaenge(ort(90, 5), ort(0, 1)), 180 - (Math.atan(5) * 180) / Math.PI);
+});
+
+test("die Breite des Planeten verschiebt seine geozentrische Länge nicht über die Projektion hinaus", () => {
+  nahe(geozentrischeLaenge(ort(90, 1 / Math.cos(Math.PI / 3), 60), ort(0, 1)), 135);
+});
+
+test("zwischen zwei Längen führt der kurze Weg, auch über null hinweg", () => {
+  nahe(zwischenlaenge(350, 30, 0.5), 10);
+  nahe(zwischenlaenge(30, 350, 0.25), 20);
+  nahe(zwischenlaenge(100, 200, 0), 100);
+  nahe(zwischenlaenge(100, 200, 1), 200);
 });

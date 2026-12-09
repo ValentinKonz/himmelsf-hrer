@@ -79,5 +79,7 @@ export const beispielstand: Standgeber = (zeitpunkt) => {
       breite: 5.128 * Math.sin(breitenargument),
     },
     rahu: normiert(125.04452 - 1934.136261 * jahrhunderte),
+    // Lahiri: 23 Grad 51 Minuten zur Epoche J2000, dazu die Präzession.
+    ayanamsha: 23.853 + 1.3969 * jahrhunderte,
   };
 };

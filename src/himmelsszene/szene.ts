@@ -12,6 +12,7 @@ import {
   Group,
   LineBasicMaterial,
   LineLoop,
+  LineSegments,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
@@ -32,9 +33,17 @@ import {
   WebGLRenderer,
   type Texture,
 } from "three";
-import { MONDBAHN_RADIUS, mondbahnpunkt, szenenabstand, szenenort } from "./geometrie.ts";
+import {
+  geozentrischeLaenge,
+  MONDBAHN_RADIUS,
+  mondbahnpunkt,
+  szenenabstand,
+  szenenort,
+  TIERKREIS_AUSSEN,
+  TIERKREIS_INNEN,
+} from "./geometrie.ts";
 import { MOND_FARBE, MOND_RADIUS, PLANETENBILDER, SONNE_RADIUS } from "./koerper.ts";
-import { kraterflaeche, RING_AUSSEN, RING_INNEN, ringstreifen, sonnenschein } from "./oberflaechen.ts";
+import { kraterflaeche, RING_AUSSEN, RING_INNEN, ringstreifen, sonnenschein, tierkreisband } from "./oberflaechen.ts";
 import { PLANETEN, type Himmelsstand, type KoerperId, type PlanetId, type Standgeber } from "./typen.ts";
 
 const TAG = 86_400_000;
@@ -46,6 +55,24 @@ const BILDRADIUS = szenenabstand(10.1) + 2;
 const KNOTEN_RADIUS = 0.035;
 const ZURUECKTRETEN = 0.74;
 const BAHN_DECKKRAFT = 0.17;
+const MARKE_RADIUS = 0.05;
+
+// Die neun Grahas, die auf dem Tierkreisring stehen, mit der Farbe ihrer Marke.
+const MARKEN = {
+  sonne: 0xffd9a0,
+  mond: 0xd8d6d0,
+  mars: 0xd98a5c,
+  merkur: 0xb9b3aa,
+  jupiter: 0xd9bf96,
+  venus: 0xe8c79a,
+  saturn: 0xe3d3a0,
+  rahu: 0xe9e2cf,
+  ketu: 0xe9e2cf,
+} as const satisfies Partial<Record<KoerperId, number>>;
+
+type Marke = keyof typeof MARKEN;
+
+const istMarke = (id: KoerperId): id is Marke => id in MARKEN;
 
 export interface Bildort {
   /** Mittelpunkt in CSS-Pixeln ab der linken oberen Ecke der Zeichenfläche. */
@@ -224,6 +251,10 @@ export class Szene {
   private readonly bahnen = new Group();
   private readonly bahnmaterial = new LineBasicMaterial({ color: 0xe9e2cf, transparent: true, opacity: BAHN_DECKKRAFT });
   private readonly kugelform = new SphereGeometry(1, 64, 32);
+  private readonly tierkreis = new Group();
+  private readonly band: Mesh<RingGeometry, MeshBasicMaterial>;
+  private readonly marken = {} as Record<Marke, Mesh<SphereGeometry, MeshBasicMaterial>>;
+  private readonly strahlen: LineSegments<BufferGeometry, LineBasicMaterial>;
   private readonly texturen: Texture[] = [];
   private readonly texturPfad: string;
   private readonly meldeFehler: (meldung: string) => void;
@@ -309,6 +340,33 @@ export class Szene {
     };
     this.knoten = { rahu: knotenpunkt(), ketu: knotenpunkt() };
     this.planeten.erde.ort.add(this.mond, this.mondbahn, this.knoten.rahu, this.knoten.ketu);
+
+    const bandbild = tierkreisband();
+    this.texturen.push(bandbild);
+    const bandform = new RingGeometry(TIERKREIS_INNEN, TIERKREIS_AUSSEN, 180, 1);
+    // Das Bild läuft mit der Länge um den Ring; die Schrift steht mit dem Kopf zur Erde.
+    const bandorte = bandform.getAttribute("position");
+    const bandbildorte = bandform.getAttribute("uv");
+    for (let i = 0; i < bandorte.count; i += 1) {
+      const x = bandorte.getX(i);
+      const y = bandorte.getY(i);
+      // Die Naht des Rings liegt bei 0 und 360 Grad auf derselben Länge; die Ecken dort tragen 1.
+      const umlauf = i % 181 === 180 ? 1 : ((Math.atan2(y, x) / (2 * Math.PI)) + 1) % 1;
+      bandbildorte.setXY(i, umlauf, Math.hypot(x, y) < (TIERKREIS_INNEN + TIERKREIS_AUSSEN) / 2 ? 1 : 0);
+    }
+    this.band = new Mesh(bandform, new MeshBasicMaterial({ map: bandbild, transparent: true, side: DoubleSide, depthWrite: false }));
+    this.band.rotation.x = -Math.PI / 2;
+    const strahlenform = new BufferGeometry();
+    strahlenform.setAttribute("position", new BufferAttribute(new Float32Array(Object.keys(MARKEN).length * 6), 3));
+    this.strahlen = new LineSegments(strahlenform, new LineBasicMaterial({ color: 0xe9e2cf, transparent: true }));
+    this.tierkreis.add(this.band, this.strahlen);
+    for (const id of Object.keys(MARKEN) as Marke[]) {
+      const marke = new Mesh(this.kugelform, new MeshBasicMaterial({ color: MARKEN[id], transparent: true }));
+      marke.scale.setScalar(MARKE_RADIUS);
+      this.marken[id] = marke;
+      this.tierkreis.add(marke);
+    }
+    this.planeten.erde.ort.add(this.tierkreis);
 
     // Merkur und Mond tragen eine erzeugte Oberfläche und brauchen keine Datei.
     this.belege("merkur", kraterflaeche(PLANETENBILDER.merkur.farbe, 11));
@@ -404,28 +462,58 @@ export class Szene {
     bahn.needsUpdate = true;
     this.knoten.rahu.position.set(...mondbahnpunkt(stand.rahu, 0));
     this.knoten.ketu.position.set(...mondbahnpunkt(stand.rahu, 180));
+
+    // Auf dem Ring stehen die Grahas unter ihrer wahren Länge von der Erde aus.
+    const erde = stand.planeten.erde;
+    const laengen: Record<Marke, number> = {
+      sonne: erde.laenge + 180,
+      mond: stand.mond.laenge,
+      mars: geozentrischeLaenge(stand.planeten.mars, erde),
+      merkur: geozentrischeLaenge(stand.planeten.merkur, erde),
+      jupiter: geozentrischeLaenge(stand.planeten.jupiter, erde),
+      venus: geozentrischeLaenge(stand.planeten.venus, erde),
+      saturn: geozentrischeLaenge(stand.planeten.saturn, erde),
+      rahu: stand.rahu,
+      ketu: stand.rahu + 180,
+    };
+    const strahlen = this.strahlen.geometry.getAttribute("position");
+    (Object.keys(MARKEN) as Marke[]).forEach((id, i) => {
+      this.marken[id].position.set(...szenenort(laengen[id], 0, TIERKREIS_INNEN - 0.12));
+      strahlen.setXYZ(i * 2, ...szenenort(laengen[id], 0, MONDBAHN_RADIUS + 0.25));
+      strahlen.setXYZ(i * 2 + 1, ...szenenort(laengen[id], 0, TIERKREIS_INNEN - 0.2));
+    });
+    strahlen.needsUpdate = true;
+    // Das Band beginnt mit dem Widder; der siderische Widder beginnt bei der Ayanamsha.
+    this.band.rotation.z = stand.ayanamsha * GRAD;
   }
 
   /**
-   * `uebersicht` 0 stellt die Kamera neben die Erde, 1 in die Übersicht; dazwischen fährt sie auf
-   * gerader Linie. `schwenk` dreht die Übersicht um die Sonne, in Bogenmaß.
+   * `uebersicht` 0 stellt die Kamera über die Erde mit dem Tierkreisring, 1 in die Übersicht;
+   * dazwischen fährt sie auf gerader Linie. `fernlaenge` ist die ekliptikale Länge in Grad, aus
+   * der die Übersicht auf die Sonne blickt.
    */
-  setzeKamera(uebersicht: number, schwenk: number): void {
+  setzeKamera(uebersicht: number, fernlaenge: number): void {
     const erde = this.planeten.erde.ort.position;
     const seitlich = new Vector3(erde.x, 0, erde.z).normalize().applyAxisAngle(new Vector3(0, 1, 0), 128 * GRAD);
-    const nah = erde.clone().addScaledVector(seitlich, 4.4).add(new Vector3(0, 1.1, 0));
+    const nah = erde.clone().addScaledVector(seitlich, 7.2).add(new Vector3(0, 4.3, 0));
 
     const halbwinkel = Math.tan((BLICKWINKEL / 2) * GRAD);
     // Die vordere Hälfte der Bahnen liegt näher an der Kamera und erscheint größer, daher der Zuschlag.
-    const abstand = 1.3 * Math.max(BILDRADIUS / (halbwinkel * this.kamera.aspect), (BILDRADIUS * Math.sin(KAMERAHOEHE)) / halbwinkel);
-    const richtung = Math.atan2(nah.z, nah.x) + schwenk;
-    const fern = new Vector3(Math.cos(KAMERAHOEHE) * Math.cos(richtung), Math.sin(KAMERAHOEHE), Math.cos(KAMERAHOEHE) * Math.sin(richtung))
-      .multiplyScalar(abstand);
+    const abstand = 1.45 * Math.max(BILDRADIUS / (halbwinkel * this.kamera.aspect), (BILDRADIUS * Math.sin(KAMERAHOEHE)) / halbwinkel);
+    const fern = new Vector3(...szenenort(fernlaenge, KAMERAHOEHE / GRAD, abstand));
 
     this.kamera.position.lerpVectors(nah, fern, uebersicht);
     // Der Blick löst sich früher von der Erde, als die Kamera sich entfernt: Die Sonne kommt ins Bild.
-    this.kamera.lookAt(erde.clone().multiplyScalar(1 - Math.min(1, uebersicht * 1.6)));
+    // In der Übersicht liegt das Ziel unter der Sonne, damit unten Platz für Datum und Knöpfe bleibt.
+    const zurSonne = Math.min(1, uebersicht * 1.6);
+    this.kamera.lookAt(erde.clone().multiplyScalar(1 - zurSonne).add(new Vector3(0, -5 * zurSonne, 0)));
     this.sterne.position.copy(this.kamera.position);
+
+    const amRing = 1 - Math.min(1, uebersicht * 2.5);
+    this.tierkreis.visible = amRing > 0;
+    this.band.material.opacity = amRing;
+    this.strahlen.material.opacity = 0.3 * amRing;
+    for (const marke of Object.values(this.marken)) marke.material.opacity = amRing;
   }
 
   /** Lässt alle Körper außer `id` zurücktreten; `staerke` 0 hebt nichts hervor, 1 voll. */
@@ -455,16 +543,21 @@ export class Szene {
     this.renderer.render(this.welt, this.kamera);
   }
 
-  /** Wo ein Körper im zuletzt gezeichneten Bild liegt, für Ring und Namen über der Zeichenfläche. */
-  bildort(id: KoerperId): Bildort {
+  /**
+   * Wo ein Körper im zuletzt gezeichneten Bild liegt, für Ring und Namen über der Zeichenfläche.
+   * Mit `amTierkreis` gilt seine Marke auf dem Tierkreisring; die Erde hat keine.
+   */
+  bildort(id: KoerperId, amTierkreis: boolean): Bildort {
     const [ding, radius] =
-      id === "sonne"
-        ? [this.sonne, SONNE_RADIUS]
-        : id === "mond"
-          ? [this.mond, MOND_RADIUS]
-          : id === "rahu" || id === "ketu"
-            ? [this.knoten[id], KNOTEN_RADIUS]
-            : [this.planeten[id].ort, PLANETENBILDER[id].radius * (id === "saturn" ? RING_AUSSEN : 1)];
+      amTierkreis && istMarke(id)
+        ? [this.marken[id], MARKE_RADIUS]
+        : id === "sonne"
+          ? [this.sonne, SONNE_RADIUS]
+          : id === "mond"
+            ? [this.mond, MOND_RADIUS]
+            : id === "rahu" || id === "ketu"
+              ? [this.knoten[id], KNOTEN_RADIUS]
+              : [this.planeten[id].ort, PLANETENBILDER[id].radius * (id === "saturn" ? RING_AUSSEN : 1)];
     const ort = ding.getWorldPosition(new Vector3());
     const entfernung = ort.distanceTo(this.kamera.position);
     const imBild = ort.project(this.kamera);
@@ -479,7 +572,7 @@ export class Szene {
   entsorge(): void {
     this.entsorgt = true;
     this.welt.traverse((ding) => {
-      if (ding instanceof Mesh || ding instanceof Points || ding instanceof LineLoop) {
+      if (ding instanceof Mesh || ding instanceof Points || ding instanceof LineLoop || ding instanceof LineSegments) {
         ding.geometry.dispose();
         ding.material.dispose();
       }
@@ -487,5 +580,7 @@ export class Szene {
     this.schein.material.dispose();
     for (const textur of this.texturen) textur.dispose();
     this.renderer.dispose();
+    // Browser halten nur wenige WebGL-Kontexte zugleich und geben sie sonst erst spät frei.
+    this.renderer.forceContextLoss();
   }
 }

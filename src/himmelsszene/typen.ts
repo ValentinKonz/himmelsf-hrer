@@ -24,6 +24,8 @@ export interface Himmelsstand {
   mond: { laenge: number; breite: number };
   /** Geozentrische ekliptikale Länge des aufsteigenden Mondknotens in Grad. Ketu liegt gegenüber. */
   rahu: number;
+  /** Ayanamsha in Grad: Bei dieser tropischen Länge beginnt der siderische Tierkreis mit dem Widder. */
+  ayanamsha: number;
 }
 
 // Wird im Zeitraffer bei jedem Bild aufgerufen und muss deshalb ohne Wartezeit antworten.

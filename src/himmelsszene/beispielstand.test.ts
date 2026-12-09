@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { beispielstand } from "./beispielstand.ts";
+import { geozentrischeLaenge } from "./geometrie.ts";
 import { PLANETEN } from "./typen.ts";
 
 // Kleinster Winkel zwischen zwei Längen in Grad.
@@ -60,4 +61,15 @@ test("zur totalen Mondfinsternis im September 2025 steht der Mond der Sonne gege
 
 test("der aufsteigende Mondknoten zur Epoche J2000", () => {
   nahe(beispielstand(new Date(Date.UTC(2000, 0, 1, 12))).rahu, 125.0, 0.5, "rahu");
+});
+
+test("die Ayanamsha nach Lahiri zur Epoche J2000 und ein Vierteljahrhundert später", () => {
+  assert.ok(Math.abs(beispielstand(new Date(Date.UTC(2000, 0, 1, 12))).ayanamsha - 23.85) < 0.02);
+  assert.ok(Math.abs(beispielstand(new Date(Date.UTC(2025, 0, 1, 12))).ayanamsha - 24.2) < 0.03);
+});
+
+test("zur großen Konjunktion im Dezember 2020 stehen Jupiter und Saturn von der Erde aus bei 0 Grad Wassermann", () => {
+  const { planeten } = beispielstand(new Date(Date.UTC(2020, 11, 21, 18, 20)));
+  nahe(geozentrischeLaenge(planeten.jupiter, planeten.erde), 300.5, 0.5, "jupiter");
+  nahe(geozentrischeLaenge(planeten.saturn, planeten.erde), 300.5, 0.5, "saturn");
 });

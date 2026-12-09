@@ -145,3 +145,36 @@ export function sonnenschein(): CanvasTexture {
   textur.colorSpace = SRGBColorSpace;
   return textur;
 }
+
+export const RASHIS = ["Widder", "Stier", "Zwillinge", "Krebs", "Löwe", "Jungfrau", "Waage", "Skorpion", "Schütze", "Steinbock", "Wassermann", "Fische"];
+
+/** Abgerolltes Band des Tierkreises: zwölf Zeichen zu je 30 Grad, Striche alle zehn Grad. */
+export function tierkreisband(): CanvasTexture {
+  const breite = 4096;
+  const hoehe = 128;
+  const [canvas, k] = leinwand(breite, hoehe);
+  const feld = breite / 12;
+  k.fillStyle = "rgba(10,14,22,0.55)";
+  k.fillRect(0, 0, breite, hoehe);
+  k.strokeStyle = "rgba(233,226,207,0.8)";
+  k.lineWidth = 3;
+  k.strokeRect(0, 1.5, breite, hoehe - 3);
+  k.font = "500 46px Georgia, 'Times New Roman', serif";
+  k.textAlign = "center";
+  k.textBaseline = "middle";
+  for (let zeichen = 0; zeichen < 12; zeichen += 1) {
+    // Die Zeichengrenze liegt auf der Naht des Bandes, deshalb an beiden Enden ein halber Strich.
+    k.fillStyle = "rgba(233,226,207,0.8)";
+    k.fillRect(zeichen * feld - 1.5, 0, 3, hoehe);
+    for (const drittel of [1, 2]) k.fillRect(zeichen * feld + (drittel * feld) / 3 - 1, hoehe - 22, 2, 22);
+    k.fillStyle = "rgba(245,241,232,0.92)";
+    k.fillText(RASHIS[zeichen].toUpperCase(), (zeichen + 0.5) * feld, hoehe / 2 - 6);
+  }
+  k.fillStyle = "rgba(233,226,207,0.8)";
+  k.fillRect(breite - 1.5, 0, 1.5, hoehe);
+  const textur = new CanvasTexture(canvas);
+  textur.colorSpace = SRGBColorSpace;
+  textur.wrapS = RepeatWrapping;
+  textur.anisotropy = 8;
+  return textur;
+}

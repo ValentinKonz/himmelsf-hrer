@@ -16,5 +16,5 @@ höchstens 400 Zeichen: ein Satz, was offen ist, und ein Verweis.
 | OP-9 | Kennzeichnung KI-erzeugter Texte (KI-Verordnung Art. 50) mit H1 und I4 abstimmen. | Architektur |
 | OP-10 | Prüfen, ob Lovable `AGENTS.md` liest; sonst Haltung und Inhaltsregeln ins Lovable-Projektwissen spiegeln. | Architektur |
 | OP-11 | Himmelsszene an den Rechenkern anschließen und `beispielstand.ts` samt Test entfernen; Schnittstelle in [`himmelsszene.md`](himmelsszene.md). | Rechenkern |
-| OP-12 | Merkur und Mond tragen erzeugte Oberflächen, der Sternhimmel ist erzeugt: gemeinfreie Karten (MESSENGER, LRO, Sternkarte des NASA SVS) einsetzen und Erde, Jupiter und Saturn in höherer Auflösung von der Originalquelle beziehen. | 3D |
-| OP-13 | Himmelsszene auf echter Grafikhardware prüfen (Bildrate, Wirkung des Zeitraffers bei Merkur); bisher nur im Software-Renderer gesehen. | 3D |
+| OP-12 | Himmelsszene: Merkur, Mond und Sternhimmel sind erzeugt, die Erdkarte kommt aus zweiter Hand, je Datei fehlt die Urheberzeile. Karten direkt von NASA und USGS beziehen (MESSENGER, LRO, Blue Marble mit Ausgabe, SVS-Sternkarte), höher aufgelöst, und Nachweis in [`himmelsszene.md`](himmelsszene.md) und im Bild anpassen. | 3D |
+| OP-13 | Himmelsszene auf echter Grafikhardware prüfen (Bildrate, Wirkung des Zeitraffers bei Merkur) und einen Browser-Rauchtest ergänzen; bisher nur von Hand im Software-Renderer gesehen. | 3D |

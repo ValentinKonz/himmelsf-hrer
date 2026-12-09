@@ -1,6 +1,8 @@
 // Abbildung vom Himmelsstand in den Raum der Szene. Die Ekliptik ist die x-z-Ebene, der
 // Nordpol der Ekliptik zeigt nach +y, der Frühlingspunkt nach +x.
 
+import type { Bahnort } from "./typen.ts";
+
 export type Vektor = [x: number, y: number, z: number];
 
 const GRAD = Math.PI / 180;
@@ -31,3 +33,25 @@ export function mondbahnpunkt(rahu: number, winkel: number): Vektor {
   const y = inDerBahn[0] * Math.sin(k) + inDerBahn[1] * Math.cos(k);
   return [MONDBAHN_RADIUS * x, MONDBAHN_RADIUS * inDerBahn[2], -MONDBAHN_RADIUS * y];
 }
+
+const normiert = (grad: number) => ((grad % 360) + 360) % 360;
+
+/**
+ * Ekliptikale Länge, unter der ein Planet von der Erde aus steht, in Grad. Gerechnet wird mit
+ * den wahren Abständen: Die gestauchte Übersicht zeigt diese Richtung nicht.
+ */
+export function geozentrischeLaenge(planet: Bahnort, erde: Bahnort): number {
+  const [px, , pz] = szenenort(planet.laenge, planet.breite, planet.abstand);
+  const [ex, , ez] = szenenort(erde.laenge, erde.breite, erde.abstand);
+  return normiert(Math.atan2(-(pz - ez), px - ex) / GRAD);
+}
+
+/** Länge auf dem kurzen Weg von `von` nach `nach`, `anteil` zwischen 0 und 1. */
+export function zwischenlaenge(von: number, nach: number, anteil: number): number {
+  const weg = ((nach - von + 540) % 360) - 180;
+  return normiert(von + weg * anteil);
+}
+
+// Der Tierkreisring liegt um die Erde, außerhalb der Mondbahn.
+export const TIERKREIS_INNEN = 2.3;
+export const TIERKREIS_AUSSEN = 2.75;
