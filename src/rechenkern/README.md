@@ -41,7 +41,7 @@ Alles kommt aus `index.ts`. Die wichtigsten Einstiege:
 - `panchanga(t, zeitzone?)`, `sadeSati(mondzeichen, t)`, `sadeSatiAbschnitte(…)`,
   `vimshottari(…)`, `dashaZu(…)`, `zeichenwechsel(…)`, `stationen(…)`.
 - `szenenstand(t)`: Datenform der 3D-Szene: Merkur bis Saturn heliozentrisch (AE), Mond und Rahu
-  geozentrisch, tropisch in der Ekliptik des Datums; rund 12 µs je Aufruf.
+  geozentrisch, tropisch in der Ekliptik des Datums, dazu das Ayanamsha; rund 12 µs je Aufruf.
 
 ## Geburt ohne Uhrzeit
 
