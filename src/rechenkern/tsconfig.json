@@ -1,0 +1,20 @@
+{
+  // Nur die Sprachbibliothek, keine Browser- oder Node-Typen: So scheitert die Typprüfung, sobald
+  // der Rechenkern console, fetch, localStorage, document oder process benutzt.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "types": [],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true
+  },
+  "include": ["*.ts"]
+}
