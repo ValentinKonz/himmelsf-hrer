@@ -1,0 +1,10 @@
+{
+  "name": "himmelsfuehrer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "pruefe": "node --test \"scripts/**/*.test.mjs\" && node scripts/pruefe-doku.mjs",
+    "pruefe:doku": "node scripts/pruefe-doku.mjs"
+  }
+}
