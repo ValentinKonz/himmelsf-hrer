@@ -46,7 +46,7 @@ mit neuen Sätzen gegenüber den Vorwochen. Was du nicht wählst, lässt du weg.
   Satz, etwa 30 % erklären den Himmel (`stil.md`, Abschnitt 2). Nicht jeder Abschnitt beginnt mit
   dem Planeten.
 - Das stärkste Thema steht vorn und bekommt den meisten Raum. Abschnitte sind verschieden lang und
-  verschieden gebaut; nutze die Bausteine aus `stil.md`, Abschnitt 2a, in wechselnder Reihenfolge.
+  verschieden gebaut; nutze die Bausteine aus `stil.md`, Abschnitt 3, in wechselnder Reihenfolge.
 - Insgesamt 200 bis 350 Wörter ohne den Kasten.
 - Wochentage statt Daten im Fließtext, wo das Datum in der Woche liegt („am Freitag“).
 - Am Ende der Kasten, eine Zeile, beginnend mit `*Worauf dieser Text beruht:*`: jede verwendete

@@ -59,8 +59,8 @@ und Ketu als Schattenplaneten) sind erwünscht, an eine Konstellation gebunden u
 Wissensbasis: „Stationen gelten als besonders intensive Zeitpunkte“. Höchstens ein Superlativ je
 Abschnitt. Karma und Dharma erst, wenn die Wissensbasis sie erklärt.
 
-**Fachsprache.** Mondzeichen, Graha, Drishti, Gochara, Sade Sati, Dasha werden benutzt und in jedem
-Text beim ersten Auftreten kurz erklärt. Die Erklärformel darf in den zwölf Texten einer Woche
+**Fachsprache.** Graha, Drishti, Gochara, Sade Sati, Dasha werden benutzt und in jedem
+Text beim ersten Auftreten kurz erklärt; das Mondzeichen selbst erklären die Seiten. Die Erklärformel darf in den zwölf Texten einer Woche
 gleich lauten, innerhalb eines Texts steht sie einmal. Nie exotisierend („uralte Weisheit des
 Ostens“). Nakshatra-Namen nur im Kasten und bei den persönlichen Daten, ohne Deutung.
 
