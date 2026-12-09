@@ -24,3 +24,5 @@ export type { Himmelskoerper } from "./sonnensystem.ts";
 export type { Ort3D, Vektor } from "./bahnen.ts";
 export { geburtshimmel } from "./geburt.ts";
 export type { Geburtsangaben, Geburtshimmel } from "./geburt.ts";
+export { szenenstand } from "./szenenstand.ts";
+export type { Szenenstand, SzenenBahnort } from "./szenenstand.ts";

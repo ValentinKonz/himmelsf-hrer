@@ -14,5 +14,5 @@ höchstens 400 Zeichen: ein Satz, was offen ist, und ein Verweis.
 | OP-8 | Branch-Schutz für `main` mit Pflicht-CI. Freigabe durch Valentin wirkt erst, wenn Agenten eine eigene GitHub-Identität haben; bei privatem Repo GitHub Pro nötig. | jetzt |
 | OP-9 | Kennzeichnung KI-erzeugter Texte (KI-Verordnung Art. 50) mit H1 und I4 abstimmen. | Architektur |
 | OP-10 | Prüfen, ob Lovable `AGENTS.md` liest; sonst Haltung und Inhaltsregeln ins Lovable-Projektwissen spiegeln. | Architektur |
-| OP-11 | Wissensbasis bestätigen, was der Rechenkern als Grundwissen nutzt: Lagna-Formel, Vimshottari, Nakshatra-Herrscher; dazu mittlerer oder wahrer Knoten und Dasha-Jahr (365,25 Tage). Siehe `src/rechenkern/README.md`. | vor Dein Himmel |
-| OP-12 | Panchanga: Tagesbeginn (Sonnenaufgang oder feste Uhrzeit), Bezugsort, Karana und Namen von Tithi und Yoga klären; bis dahin rechnet der Kern für den übergebenen Zeitpunkt. | vor Mondkalender |
+| OP-14 | Wissensbasis bestätigen, was der Rechenkern als Grundwissen nutzt: Lagna-Formel, Vimshottari, Nakshatra-Herrscher; dazu mittlerer oder wahrer Knoten und Dasha-Jahr (365,25 Tage). Siehe `src/rechenkern/README.md`. | vor Dein Himmel |
+| OP-15 | Panchanga: Tagesbeginn (Sonnenaufgang oder feste Uhrzeit), Bezugsort, Karana und Namen von Tithi und Yoga klären; bis dahin rechnet der Kern für den übergebenen Zeitpunkt. | vor Mondkalender |
