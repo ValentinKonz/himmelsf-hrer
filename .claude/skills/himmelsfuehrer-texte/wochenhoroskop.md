@@ -42,6 +42,9 @@ mit neuen Sätzen gegenüber den Vorwochen. Was du nicht wählst, lässt du weg.
 
 - Je Thema ein Abschnitt mit einer kurzen Überschrift aus dem Lebensbereich des Hauses
   („Partnerschaft“, „Zuhause und Familie“, „Austausch und Lernen“), fett auf eigener Zeile.
+- Etwa 70 % der Sätze sind konkrete Aussagen und Tipps für die Person, jede mit knappem Anker im
+  Satz, etwa 30 % erklären den Himmel (`stil.md`, Abschnitt 2). Nicht jeder Abschnitt beginnt mit
+  dem Planeten.
 - Das stärkste Thema steht vorn und bekommt den meisten Raum. Abschnitte sind verschieden lang und
   verschieden gebaut; nutze die Bausteine aus `stil.md`, Abschnitt 2a, in wechselnder Reihenfolge.
 - Insgesamt 200 bis 350 Wörter ohne den Kasten.

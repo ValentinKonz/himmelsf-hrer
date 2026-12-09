@@ -12,7 +12,15 @@ mit Größe. Was im Leben daraus wird, ist eine Möglichkeit der Zeit, nie Schic
 
 **Drei Ebenen.** Der Himmel steht fest: „Saturn steht in deinem siebten Haus.“ Die Lehre wird als
 Lehre wiedergegeben: „Saturns Blick gilt als belastend.“ Über das Leben darf der Text fest sprechen,
-wenn eine Stellung es trägt: „Diese Woche gehört den Gesprächen.“
+wenn eine Stellung es trägt: „Was du in einer Verbindung zusagst, hat ab Freitag Gewicht und trägt.“
+
+**Für die Person, nicht über den Himmel.** Etwa 70 % der Sätze eines Abschnitts sind konkrete
+Horoskopaussagen und Tipps für die Person, etwa 30 % erklären Himmel und Lehre. Jede konkrete
+Aussage bleibt an der Konstellation festgemacht, aber der Anker läuft knapp im Satz mit („Mit Venus
+im siebten Haus lernst du ab Freitag …“, „Ab Freitag, wenn Saturn umkehrt, hat Gewicht, was du
+zusagst“), statt lang vorweg hergeleitet zu werden. Die konkreten Sätze stehen verteilt: Ein
+Abschnitt darf mit ihnen beginnen, und Erklärungen stehen dazwischen, nur so viel, wie der konkrete
+Satz braucht.
 
 **Wo die Möglichkeitsform gilt (I8).**
 - Tod und Recht sind nie Thema.
@@ -61,16 +69,17 @@ belastende Blicke werden genannt, wenn sie zum Thema gehören, immer als „gilt
 fünf Aussagen sind positiv oder neutral. Belastendes bekommt eine konstruktive Nutzung. Keine
 Angstwörter, nichts Verharmlosendes.
 
-**Anregung statt Befehl.** Ein Abschnitt endet mit einer Anregung: in der Möglichkeitsform oder als
-milder Imperativ für etwas Unbedenkliches („Achte auf …“, „Nimm dir Zeit für …“). Kein Befehl, kein
-Kurzstil („Nicht drängeln“).
+**Anregung statt Befehl.** Anregungen stehen in der Möglichkeitsform oder als milder Imperativ für
+etwas Unbedenkliches („Achte auf …“, „Nimm dir Zeit für …“), dort, wo sie passen, nicht immer am
+Ende. Kein Befehl, kein Kurzstil („Nicht drängeln“).
 
 **Satzbau mit Atem.** Lange und kurze Sätze wechseln. Abschnitte sind verschieden lang und
 verschieden gebaut. Keine Anglizismen, keine Ellipsen und Auslassungspunkte.
 
 ## 3 Werkzeugkasten
 
-Ein Abschnitt nimmt einige dieser Bausteine, in wechselnder Reihenfolge:
+Ein Abschnitt nimmt einige dieser Bausteine, in wechselnder Reihenfolge; die Adresse am Himmel muss
+nicht vorn stehen:
 - die Adresse am Himmel als Berechnung („Am Freitag kommt Saturn in deinem siebten Haus zum Stillstand“),
 - die hergeleitete Kernaussage im Indikativ,
 - ein Resonanzsatz aus Planet und Haus („Vielleicht hast du in den letzten Monaten öfter abgewogen“),
@@ -140,6 +149,7 @@ den Rest prüfst du Satz für Satz.
 - Schema Einleitung, Punkte, Zusammenfassung, Ausblick. Ein Abschnitt endet mit der letzten
   relevanten Information.
 - Spannungsbogen und Cliffhanger.
+- Erst der ganze Himmel, dann ein einziger Satz für die Person.
 - Gleich gebaute Abschnitte, gleicher Einstieg, gleiche Satzfolge; in einer Bibliothek kein
   Einstieg in mehr als jedem zehnten Eintrag.
 - Zwölf ähnliche Texte einer Woche; dieselbe Deutung Woche für Woche.
