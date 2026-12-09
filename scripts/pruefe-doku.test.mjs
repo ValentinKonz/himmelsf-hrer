@@ -343,3 +343,9 @@ test("Regel-ID: andere Fettschreibweisen gelten auch", () => {
     assert.ok(pruefungen(lauf(dateien)).includes("Regel-ID"), zeile);
   }
 });
+
+test("Link: Beispiel in Backticks ist kein Link", () => {
+  const dateien = intakt();
+  dateien.set("AGENTS.md", dateien.get("AGENTS.md") + "\nBeispiel `[label](pfad.md)` fuer die Schreibweise.\n");
+  assert.deepEqual(lauf(dateien).befunde, []);
+});

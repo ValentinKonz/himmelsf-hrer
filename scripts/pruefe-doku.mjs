@@ -93,7 +93,7 @@ const ohneInlineCode = (zeile) => zeile.replace(/`[^`]*`/g, "");
 function linkziele(text) {
   const ziele = [];
   for (const { nr, zeile } of zeilenOhneCode(text)) {
-    for (const treffer of zeile.matchAll(/\]\(([^)\s]+)\)/g)) ziele.push({ nr, ziel: treffer[1] });
+    for (const treffer of ohneInlineCode(zeile).matchAll(/\]\(([^)\s]+)\)/g)) ziele.push({ nr, ziel: treffer[1] });
     const referenz = zeile.match(/^\s*\[[^\]]+\]:\s*(\S+)/);
     if (referenz) ziele.push({ nr, ziel: referenz[1].replace(/^<|>$/g, "") });
   }
