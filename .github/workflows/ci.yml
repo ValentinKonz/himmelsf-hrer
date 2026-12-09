@@ -18,8 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Gegenproben
-        run: node --test "scripts/**/*.test.mjs"
+      - run: npm ci
+      - name: Gegenproben und Tests
+        run: node --test "scripts/**/*.test.mjs" "src/**/*.test.ts"
+      - name: Typprüfung
+        run: npx tsc --noEmit
       - name: Doku-Prüfung
         env:
           BASIS: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}

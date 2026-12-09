@@ -7,6 +7,7 @@ Jede Datei unter `docs/` steht hier, außer `archiv/` und den Dateien der Wissen
 |---|---|
 | Texte, Horoskope, alles für Lesende | [`regeln/inhalt-und-ton.md`](regeln/inhalt-und-ton.md) |
 | Code schreiben oder ändern | [`regeln/codestandard.md`](regeln/codestandard.md) |
+| Himmelsszene einbinden, Rechenkern anschließen, Bildquellen | [`himmelsszene.md`](himmelsszene.md) |
 | Astrologische Fakten nachschlagen | [`wissen/README.md`](wissen/README.md) |
 | Regel ändern oder hinzufügen | [`durchsetzung.md`](durchsetzung.md) |
 | Planung, was ist offen | [`offene-punkte.md`](offene-punkte.md) |

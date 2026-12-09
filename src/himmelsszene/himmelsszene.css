@@ -1,0 +1,105 @@
+.himmelsszene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #04060a;
+  color: #f5f1e8;
+}
+
+.himmelsszene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.himmelsszene--leer {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.himmelsszene__schilder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.himmelsszene__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid #c9a961;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.himmelsszene__name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.himmelsszene__name[data-betont="true"] {
+  color: #d9bd7c;
+}
+
+.himmelsszene__zeit {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 2rem;
+}
+
+.himmelsszene__abschnitt {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cfc8b8;
+}
+
+.himmelsszene__datum {
+  margin: 0;
+  font-family: var(--himmelsszene-schrift, "Cormorant Garamond", Georgia, serif);
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.himmelsszene__bedienung {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 2rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.himmelsszene__bedienung button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(245 241 232 / 0.4);
+  border-radius: 2px;
+  background: rgb(4 6 10 / 0.5);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.himmelsszene__bedienung button:hover,
+.himmelsszene__bedienung button[aria-pressed="true"] {
+  border-color: #c9a961;
+}
+
+.himmelsszene__bedienung button:focus-visible {
+  outline: 2px solid #c9a961;
+  outline-offset: 2px;
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Himmelsszene – Vorschau</title>
+    <style>
+      body { margin: 0; background: #f5f1e8; color: #1e2735; font-family: "Source Sans 3", system-ui, sans-serif; }
+      main { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+      .auswahl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+      .auswahl button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid #1e2735; background: none; color: inherit; font: inherit; cursor: pointer; }
+      .auswahl button[aria-pressed="true"] { background: #1e2735; color: #f5f1e8; }
+    </style>
+  </head>
+  <body>
+    <main id="vorschau"></main>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
