@@ -3,7 +3,9 @@
 //   Nakshatra 14 (Chitra, Herrscher Mars) beginnt bei 173,33333°; verstrichen 8,32987/13,33333
 //   = 0,624740; Rest der Mars-Periode 0,375260 × 7 Jahre = 2,626819 Jahre = 959,44 Tage
 //   (Jahr zu 365,25 Tagen) → Ende Mars 18.3.1990 gegen 03 Uhr UT.
-//   Danach Rahu 18 → März 2008, Jupiter 16 → März 2024, Saturn 19 → März 2043.
+//   Danach Rahu 18 und Jupiter 16, zusammen 34 × 365,25 = 12418,5 Tage. Die 34 Kalenderjahre
+//   bis zum 18.3.2024 haben 12419 Tage (neun Schalttage), Saturn beginnt also am 17.3.2024
+//   gegen 15 Uhr UT.
 //   Erste Unterperiode in Saturn ist Saturn selbst: 19 × 19 / 120 = 3,0083 Jahre → bis März 2027.
 // Die Mond-Toleranz von 0,05° entspricht hier 0,05/13,333 × 7 Jahre ≈ 10 Tagen.
 import { describe, it } from "node:test";
@@ -39,7 +41,7 @@ describe("vimshottari", () => {
     const d = dashaZu(exakt, utc("2026-12-09T12:00:00Z"));
     assert.equal(d.periode.herrscher, "Saturn");
     assert.equal(d.unterperiode.herrscher, "Saturn");
-    zeitNahe(d.periode.von, "2024-03-18T03:00:00Z", 60, "Beginn Saturn");
+    zeitNahe(d.periode.von, "2024-03-17T15:00:00Z", 60, "Beginn Saturn");
   });
   it("außerhalb der 120 Jahre wirft dashaZu", () => {
     assert.throws(() => dashaZu(exakt, utc("2200-01-01T00:00:00Z")), RangeError);
