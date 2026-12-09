@@ -19,4 +19,19 @@ Die Haltung steht in `AGENTS.md` (H1); hier steht, wie sie umgesetzt wird.
 - **I5** Horoskopinhalte liegen nicht unter `docs/`, sondern bei der Anwendung. `docs/` beschreibt,
   wie gearbeitet wird.
 
-Stimme, Anrede und Stil folgen nach der Design- und UX-Phase in diesem Regelblatt.
+- **I6** Himmelsführer duzt, auf allen Seiten und in allen Texten in der Rolle.
+- **I7** Jeder Satz, der etwas Allgemeines berührt, trägt eine Einzelheit, die nur zu diesem
+  Mondzeichen und Zeitraum passt: Planet, Haus oder Datum. Ein Satz, der auf alle passt und keine
+  solche Einzelheit hat, wird gestrichen.
+- **I8** Feste Aussagen über das Leben sind erlaubt. Bei Geld, Gesundheit, Recht, Tod, anderen
+  Menschen und allem Schweren steht die Möglichkeitsform, ohne Zusage. Geld und Gesundheit werden
+  gedeutet, aber nur mit allgemeinen Anregungen, die für jeden unbedenklich sind.
+- **I9** Die Wertung der Gochara-Lehre steht in beide Richtungen da, als Aussage der Lehre
+  („gilt als“), nie als Urteil. Der Grundton ist positiv, etwa vier von fünf Aussagen; Belastendes
+  bekommt immer eine konstruktive Nutzung.
+- **I10** Keine Täuschung: Der Text behauptet kein Wissen über die Person, das nicht berechnet ist,
+  erzeugt keine Abhängigkeit vom Horoskop und schließt aus dem Alter nicht auf Lebensumstände.
+- **I11** Keine KI-Muster: keine Gedankenstriche im Fließtext, keine Ausrufezeichen, kein „nicht
+  nur … sondern auch“, keine gleich gebauten Abschnitte. Den vollständigen Katalog und den Stil
+  führt der Skill [`.claude/skills/himmelsfuehrer-texte/`](../../.claude/skills/himmelsfuehrer-texte/SKILL.md).
+- **I12** Ein Text, der ohne Durchsicht veröffentlicht wird, besteht vorher `pruefe-texte`.

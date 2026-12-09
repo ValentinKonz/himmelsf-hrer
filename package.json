@@ -5,6 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "pruefe": "node --test \"scripts/**/*.test.mjs\" && node scripts/pruefe-doku.mjs",
+    "pruefe:texte": "node scripts/pruefe-texte.mjs",
     "pruefe:doku": "node scripts/pruefe-doku.mjs"
   }
 }

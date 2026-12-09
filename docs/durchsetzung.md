@@ -30,6 +30,13 @@ heißt: Der Prüfer-Agent (B1) und Valentin achten darauf, kein Skript. `pruefe-
 | I3 | — | nur Review | Handlungsanweisungen |
 | I4 | — | nur Review | Ironiesignale |
 | I5 | — | nur Review | Inhalte unter `docs/` |
+| I6 | `pruefe-texte`: Sie-Anrede | Selbstprüfung des Agenten, später Job | Anrede in Bildern und Metadaten |
+| I7 | — | nur Review | allgemeine Sätze ohne Planet, Haus oder Datum |
+| I8 | `pruefe-texte`: Wortlisten Geld und Gesundheit | Selbstprüfung des Agenten, später Job | Zusagen in freier Formulierung |
+| I9 | — | nur Review | einseitige Wertung, Verhältnis positiv zu belastend |
+| I10 | — | nur Review | vorgetäuschte Kenntnis, Abhängigkeit, Altersannahmen |
+| I11 | `pruefe-texte`: Gedankenstrich, Ausrufezeichen, Wortmuster aus dem Katalog | Selbstprüfung des Agenten, später Job | Dreiklang, Rhythmus, gleich gebaute Abschnitte |
+| I12 | Job ruft `pruefe-texte` vor dem Speichern | erst mit dem Job | Texte, die an ihm vorbei veröffentlicht werden |
 | C1 | — | nur Review, später Lint | toter Code |
 | C2 | — | nur Review, später Lint | verschluckte Fehler |
 | C3 | — | nur Review | Abhängigkeit ohne Angaben |
