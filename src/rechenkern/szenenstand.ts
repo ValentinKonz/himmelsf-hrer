@@ -3,6 +3,7 @@
 // für jedes Bild auf; deshalb nur die nötigen Bahnen, ohne Tagesbewegung.
 import { heliozentrisch, mond, sonne } from "./bahnen.ts";
 import { tropischeLaenge } from "./grahas.ts";
+import { ayanamsha } from "./tierkreis.ts";
 import { schlyterTag } from "./zeit.ts";
 import { norm360 } from "./winkel.ts";
 
@@ -19,6 +20,8 @@ export interface Szenenstand {
   mond: { laenge: number; breite: number };
   /** Geozentrische Länge des mittleren aufsteigenden Mondknotens. */
   rahu: number;
+  /** Lahiri-Ayanamsha: die tropische Länge, bei der der siderische Widder beginnt. */
+  ayanamsha: number;
 }
 
 const bahnort = ({ laenge, breite, abstand }: SzenenBahnort): SzenenBahnort => ({ laenge, breite, abstand });
@@ -41,5 +44,6 @@ export function szenenstand(t: Date): Szenenstand {
     },
     mond: { laenge: m.laenge, breite: m.breite },
     rahu,
+    ayanamsha: ayanamsha(t),
   };
 }

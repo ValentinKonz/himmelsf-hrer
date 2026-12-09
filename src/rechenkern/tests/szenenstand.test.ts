@@ -21,6 +21,7 @@ describe("szenenstand", () => {
     winkelNahe(s.planeten.jupiter.laenge, 136.6468 + 0.3763, 0.05, "Jupiter");
     assert.ok(Math.abs(s.planeten.jupiter.abstand - 5.328925) < 0.005);
     winkelNahe(s.rahu, 324.033, 0.03, "Rahu (Wissensbasis)");
+    assert.ok(Math.abs(s.ayanamsha - 24.233) < 0.001, `Ayanamsha ${s.ayanamsha} (Wissensbasis: 24,233°)`);
   });
   it("von der Erde aus gesehen ergeben sich die geozentrischen Längen", () => {
     const t = utc("2026-12-09T12:00:00Z");
