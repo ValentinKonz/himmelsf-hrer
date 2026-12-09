@@ -119,17 +119,22 @@ test("zwei Horoskop-Wendungen in einem Abschnitt", () =>
   schlaegtAn("Saturn bringt am Freitag Klarheit. Jupiter gibt im zweiten Haus Impulse.", "Horoskop-Wendungen gehäuft"));
 test("eine Horoskop-Wendung je Abschnitt ist erlaubt", () =>
   schweigt("**Partnerschaft**\n\nSaturn bringt am Freitag Klarheit.\n\n**Zuhause**\n\nJupiter gibt im vierten Haus Impulse."));
+test("langer Fachsatz ist erlaubt, Lesbarkeit prüft der Gegenleser", () =>
+  schweigt("Nach der Gochara-Lehre, die die Grahas, die neun Himmelskörper, vom Mondzeichen aus deutet, gilt Jupiter im zwölften Haus als nicht günstig."));
 test("leerer Text", () => schlaegtAn("  \n\n", "Leerer Text"));
 
 // Form des Wochenhoroskops
+const WORTE = (n) => Array.from({ length: n / 5 }, () => "Saturn steht im Haus.").join(" ");
+const abschnitte = (...laengen) => laengen.map((n, i) => `**Bereich ${i + 1}**\n\n${WORTE(n)}`).join("\n\n");
 const woche = (rumpf) =>
-  `# Jungfrau (Kanya), 7. bis 13. Dezember 2026\n\n**Partnerschaft**\n\n${rumpf}\n\n*Worauf dieser Text beruht:* Saturn 13° 42′ Fische.`;
-const WORTE = (n) => Array.from({ length: n }, () => "Saturn").join(" ") + ".";
-test("Wochenhoroskop in Form", () => assert.deepEqual(pruefeText(woche(WORTE(250)), { art: "woche" }), []));
-test("Wochenhoroskop zu kurz", () => schlaegtAn(woche(WORTE(120)), "Form: Länge", { art: "woche" }));
-test("Wochenhoroskop zu lang", () => schlaegtAn(woche(WORTE(400)), "Form: Länge", { art: "woche" }));
-test("Wochenhoroskop ohne Kasten", () => schlaegtAn(`# Jungfrau (Kanya), 7. bis 13. Dezember 2026\n\n**Partnerschaft**\n\n${WORTE(250)}`, "Form: Kasten am Ende fehlt", { art: "woche" }));
-test("Wochenhoroskop ohne Titel", () => schlaegtAn(`**Partnerschaft**\n\n${WORTE(250)}\n\n*Worauf dieser Text beruht:* x.`, "Form: Titelzeile fehlt", { art: "woche" }));
+  `# Jungfrau (Kanya), 7. bis 13. Dezember 2026\n\n${rumpf}\n\n*Worauf dieser Text beruht:* Saturn 13° 42′ Fische.`;
+test("Wochenhoroskop in Form", () => assert.deepEqual(pruefeText(woche(abschnitte(80, 70, 60)), { art: "woche" }), []));
+test("Wochenhoroskop zu kurz", () => schlaegtAn(woche(abschnitte(50, 50)), "Form: Länge", { art: "woche" }));
+test("Wochenhoroskop zu lang", () => schlaegtAn(woche(abschnitte(90, 90, 90, 90)), "Form: Länge", { art: "woche" }));
+test("Abschnitt zu lang", () => schlaegtAn(woche(abschnitte(120, 60)), "Form: Länge des Abschnitts", { art: "woche" }));
+test("Abschnitt zu kurz", () => schlaegtAn(woche(abschnitte(90, 90, 20)), "Form: Länge des Abschnitts", { art: "woche" }));
+test("Wochenhoroskop ohne Kasten", () => schlaegtAn(`# Jungfrau (Kanya), 7. bis 13. Dezember 2026\n\n${abschnitte(80, 80)}`, "Form: Kasten am Ende fehlt", { art: "woche" }));
+test("Wochenhoroskop ohne Titel", () => schlaegtAn(`${abschnitte(80, 80)}\n\n*Worauf dieser Text beruht:* x.`, "Form: Titelzeile fehlt", { art: "woche" }));
 test("Wochenhoroskop abgebrochen", () => schlaegtAn("# Jungfrau (Kanya), 7. bis 13. Dezember 2026\n\n**Partnerschaft**\n\nAm Freitag", "Form: Länge", { art: "woche" }));
 test("Dateiname erkennt Wochenhoroskop", () => assert.equal(texteAusDatei("texte/2026-12-07-jungfrau.md", "x")[0].art, "woche"));
 

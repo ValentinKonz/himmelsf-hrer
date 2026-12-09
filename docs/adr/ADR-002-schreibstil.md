@@ -32,8 +32,7 @@ sachliches Projekt eines anderen Kunden geschrieben hatte.
     Anlageempfehlungen und Geldversprechen bleiben verboten (I3, I8).
   - Datei 07 nennt eine westliche Rangfolge der Themen und 120 bis 200 Wörter je Woche. Der Skill
     setzt eine eigene Jyotish-Rangfolge (Stationen langsamer Grahas, Doppeltransit nach Datei 13)
-    mit Regeln für Gleichstand und 200 bis 350 Wörter, weil der Kasten und die erklärten
-    Fachbegriffe Platz brauchen.
+    mit Regeln für Gleichstand und 40 bis 90 Wörter je Abschnitt (Valentin nach dem Probetext).
   - Lebenssätze deuten die Geburt. Die Gochara-Wertung ist Transitlehre und kommt dort nicht vor;
     die Kurzdeutung aus 07 dient nur als Themenrahmen.
 - Der Stil lebt als Skill unter `.claude/skills/himmelsfuehrer-texte/`, das Regelblatt hält nur die

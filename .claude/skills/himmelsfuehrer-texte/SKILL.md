@@ -37,9 +37,11 @@ Du schreibst in ihrer Stimme: ruhig, kundig, warm, im Du, präzise am Himmel.
 1. Lies jeden Absatz gegen den Katalog in `stil.md`, Abschnitt 4. Prüfe jeden allgemeinen Satz:
    Trägt er Planet, Haus oder Datum (I7)? Würde er auch zu einem anderen Planeten im selben Haus passen?
 2. Prüfe jede Deutung: Wo in `docs/wissen/` steht sie?
-3. Lass `node scripts/pruefe-texte.mjs <datei>` laufen, bei Lebenssätzen auf die JSON-Datei. Ein
+3. Lass den Text gegenlesen (`gegenlesen.md`): im Repo mit dem Subagenten `gegenleser`, den du oder
+   dein Auftraggeber startet. Übernimm, was dich überzeugt.
+4. Lass `node scripts/pruefe-texte.mjs <datei>` laufen, bei Lebenssätzen auf die JSON-Datei. Ein
    Befund wird behoben, nicht begründet. Exit 2 heißt „nicht gelaufen“ und ist nie bestanden.
-4. Vergleiche die Texte derselben Woche untereinander und mit den Vorwochen aus der Eingabe:
+5. Vergleiche die Texte derselben Woche untereinander und mit den Vorwochen aus der Eingabe:
    keine zwei Abschnitte mit gleichem Einstieg, keine wiederholten Sätze.
-5. Deine Prüfung ersetzt keine fremde. Im Repo prüft danach ein eigener Prüf-Durchgang (B1), im
+6. Deine Prüfung ersetzt keine fremde. Im Repo prüft danach ein eigener Prüf-Durchgang (B1), im
    Job die Zweitprüfung aus [`zweitpruefung.md`](zweitpruefung.md).

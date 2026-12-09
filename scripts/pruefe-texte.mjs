@@ -166,9 +166,12 @@ const HOROSKOP_JE_ABSCHNITT = 1;
 const MOEGLICHKEIT = /(?<![\p{L}])(?:kann|kannst|können|könnte|könntest|vielleicht|möglicherweise|eventuell)(?![\p{L}])/giu;
 const MOEGLICHKEIT_HOECHSTENS = 2;
 
-// Form des Wochenhoroskops (wochenhoroskop.md).
+// Form des Wochenhoroskops (wochenhoroskop.md): Länge je Abschnitt und gesamt. Satzlänge und
+// Verständlichkeit misst das Skript bewusst nicht; die prüft der Gegenleser (gegenlesen.md), weil
+// ein langer Fachsatz ab und zu gewollt ist.
 const WOCHE_TITEL = /^# \S.* \(\S.*\), .+ bis .+$/u;
-const WOCHE_WOERTER = [200, 350];
+const WOCHE_WOERTER = [120, 270];
+const ABSCHNITT_WOERTER = [40, 90];
 const istKasten = (absatz) => /^\W*Worauf dieser Text beruht/iu.test(absatz);
 const istUeberschrift = (zeile) => /^\s*#/.test(zeile) || /^\s*\*\*[^*]+\*\*\s*$/.test(zeile);
 const woerter = (text) => (text.match(/\p{L}[\p{L}\p{N}'’-]*/gu) || []).length;
@@ -261,6 +264,20 @@ function pruefeWochenform(liste, melde) {
   const anzahl = rumpf.reduce((n, a) => n + woerter(a.text), 0);
   const [min, max] = WOCHE_WOERTER;
   if (anzahl < min || anzahl > max) melde("I12", "Form: Länge", 0, `${anzahl} Wörter, erlaubt ${min} bis ${max}`);
+  const [amin, amax] = ABSCHNITT_WOERTER;
+  let abschnitt = null;
+  const schliesse = () => {
+    if (abschnitt && (abschnitt.woerter < amin || abschnitt.woerter > amax)) {
+      melde("I12", "Form: Länge des Abschnitts", abschnitt.zeile, `${abschnitt.titel}: ${abschnitt.woerter} Wörter, erlaubt ${amin} bis ${amax}`);
+    }
+  };
+  for (const a of rumpf) {
+    if (a.ueberschrift) {
+      schliesse();
+      abschnitt = { titel: a.text.replace(/\*/g, ""), zeile: a.zeile, woerter: 0 };
+    } else if (abschnitt) abschnitt.woerter += woerter(a.text);
+  }
+  schliesse();
 }
 
 // In einer Bibliothek (Lebenssätze) beginnt kein Feld in mehr als jedem zehnten Eintrag mit

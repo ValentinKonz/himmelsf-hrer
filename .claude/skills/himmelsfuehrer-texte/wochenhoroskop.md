@@ -1,6 +1,6 @@
 # Wochenhoroskop
 
-Ein Text je Mondzeichen und Woche (Montag bis Sonntag). Er erscheint ohne Durchsicht, wenn er
+Ein Text je Mondzeichen und Woche (Montag bis Sonntag). Er wird gegengelesen (`gegenlesen.md`) und erscheint ohne Durchsicht, wenn er
 `pruefe-texte` und die Zweitprüfung ([`zweitpruefung.md`](zweitpruefung.md)) besteht (I12).
 
 ## Themen wählen
@@ -47,7 +47,7 @@ mit neuen Sätzen gegenüber den Vorwochen. Was du nicht wählst, lässt du weg.
   dem Planeten.
 - Das stärkste Thema steht vorn und bekommt den meisten Raum. Abschnitte sind verschieden lang und
   verschieden gebaut; nutze die Bausteine aus `stil.md`, Abschnitt 3, in wechselnder Reihenfolge.
-- Insgesamt 200 bis 350 Wörter ohne den Kasten.
+- Je Abschnitt 40 bis 90 Wörter, insgesamt 120 bis 270 Wörter ohne den Kasten.
 - Wochentage statt Daten im Fließtext, wo das Datum in der Woche liegt („am Freitag“).
 - Am Ende der Kasten, eine Zeile, beginnend mit `*Worauf dieser Text beruht:*`: jede verwendete
   Stellung mit Grad, Nakshatra, Haus und Datum, dann „siderisch nach Lahiri, Häuser vom Mondzeichen“
@@ -65,4 +65,4 @@ Haus und den Lebensbereich.
 Eine Markdown-Datei je Mondzeichen, Name `<woche-von>-<zeichen>.md` in Kleinbuchstaben ohne
 Umlaute (`2026-12-07-jungfrau.md`). Erste Zeile: `# <Zeichen> (<Sanskrit>), <von> bis <bis>`.
 Danach die Abschnitte und der Kasten. Jede Datei besteht `pruefe-texte`; am Dateinamen erkennt es
-ein Wochenhoroskop und prüft auch Titel, Kasten und Länge.
+ein Wochenhoroskop und prüft auch Titel, Kasten und Länge je Abschnitt.

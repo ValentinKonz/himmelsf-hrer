@@ -73,8 +73,17 @@ Angstwörter, nichts Verharmlosendes.
 etwas Unbedenkliches („Achte auf …“, „Nimm dir Zeit für …“), dort, wo sie passen, nicht immer am
 Ende. Kein Befehl, kein Kurzstil („Nicht drängeln“).
 
-**Satzbau mit Atem.** Lange und kurze Sätze wechseln. Abschnitte sind verschieden lang und
-verschieden gebaut. Keine Anglizismen, keine Ellipsen und Auslassungspunkte.
+**Leicht zu lesen.** Der Text soll Spaß machen. Meist kurze Hauptsätze; lieber zwei einfache Sätze
+als einen verschachtelten. Nicht „Nach der Gochara-Lehre, die die laufenden Grahas vom Mondzeichen
+aus deutet, gilt Jupiter hier als nicht günstig“, sondern „Die Gochara-Lehre deutet die laufenden
+Planeten vom Mondzeichen aus. Nach ihr gilt Jupiter hier als nicht günstig.“ Fachbegriffe bekommen
+meist einen eigenen kurzen Satz statt eines Einschubs. Ab und zu darf ein langer, dichter Fachsatz
+stehen, etwa einer je Text: Er zeigt, wie viel Wissen dahintersteht. Abschnitte sind verschieden
+gebaut. Keine Anglizismen, keine Ellipsen und Auslassungspunkte.
+
+**Wie man es sagt.** Feste Verbindungen so, wie man sie spricht: Absprachen „haben Bestand“ oder
+„bekommen Gewicht“, nicht „bekommen Bestand“. Kein gehobenes oder gewolltes Deutsch, wo ein
+alltägliches Wort passt. Probe: Würde man den Satz so zu einem Freund sagen?
 
 ## 3 Werkzeugkasten
 
@@ -178,6 +187,6 @@ Wo `docs/wissen/` anderes sagt, gilt:
 - **Wertung:** beide Richtungen, „gilt als“, Grundton vier zu fünf.
 - **Gesundheit und Geld:** gedeutet, mit unbedenklichen Anregungen.
 - **Themenwahl und Länge des Wochenhoroskops:** nach `wochenhoroskop.md` (Jyotish-Rangfolge mit
-  Doppeltransit, 200 bis 350 Wörter), nicht nach Datei 07.
+  Doppeltransit, 40 bis 90 Wörter je Abschnitt), nicht nach Datei 07.
 - **Eckige Häuser:** Die Stärke der Häuser 1, 4, 7 und 10 wird vom Mondzeichen aus nicht verwendet.
 - **Mondzeichen erklären:** auf den Seiten (`seitentexte.md`), nicht in jedem Wochentext.

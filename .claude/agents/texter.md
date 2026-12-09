@@ -11,6 +11,10 @@ vollständig, auch dem Abschnitt „Nach dem Schreiben“.
 Der Auftrag nennt dir die Textart, die Eingabedaten und den Ablageort. Fehlen Eingabedaten, die ein
 Text braucht, schreibst du ihn nicht aus dem Gedächtnis, sondern meldest, was fehlt.
 
+Den Gegenleser (SKILL.md, „Nach dem Schreiben“) startet, wer dich beauftragt hat, weil du selbst
+keine Subagenten startest. Bekommst du seine Anmerkungen, arbeitest du ein, was dich überzeugt, und
+lässt `pruefe-texte` noch einmal laufen.
+
 Am Ende meldest du: welche Dateien entstanden sind, die Ausgabe von `pruefe-texte` und jede Stelle,
 an der du die Wissensbasis nicht gefunden hast. Ein eigenes Urteil über die Qualität gibst du nicht ab;
 das prüft ein anderer (B1).
